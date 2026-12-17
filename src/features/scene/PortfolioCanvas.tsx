@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { CameraRig, LightingAndSky } from '@/features/scene/components';
 import { Atmosphere, PineTrees, TerrainBase } from '@/features/scene/environment';
 import { useSceneStore } from '@/features/scene/store/useSceneStore';
+import { DalatStudio } from '@/features/scene/studio';
 import { getTranslations, type Locale } from '@/i18n';
 import { DEFAULT_CAMERA_PRESET } from '@/shared/constants/scene';
 
@@ -37,6 +38,7 @@ export function PortfolioCanvas({ locale }: PortfolioCanvasProps) {
           <LightingAndSky />
           <CameraRig />
           <TerrainBase />
+          <DalatStudio />
           <PineTrees />
           <Atmosphere />
         </Suspense>
