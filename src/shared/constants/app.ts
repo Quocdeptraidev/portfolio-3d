@@ -30,4 +30,5 @@ export const PROJECT_FILTER = {
 export const DEMO_TYPE = {
   LIVE: 'live',
   VIDEO: 'video',
+  APP: 'app',
 } as const;

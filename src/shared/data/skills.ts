@@ -7,7 +7,16 @@ export const SKILLS_DATA: SkillGroup[] = [
       [LOCALES.VI]: 'Frontend Cốt Lõi',
       [LOCALES.EN]: 'Core Frontend',
     },
-    items: ['React.js', 'Next.js', 'TypeScript', 'JavaScript (ES2022+)', 'Tailwind CSS'],
+    items: [
+      'React.js',
+      'Next.js',
+      'React Native (Expo)',
+      'TypeScript',
+      'JavaScript (ES2022+)',
+      'Tailwind CSS',
+      'Ant Design',
+      'TanStack Query',
+    ],
   },
   {
     category: {
@@ -37,7 +46,9 @@ export const SKILLS_DATA: SkillGroup[] = [
     items: [
       'Three.js',
       'React Three Fiber',
+      'Redux Toolkit',
       'Zustand',
+      'Recharts',
       'Vite',
       'Git / GitHub / GitLab',
       'ESLint & Prettier',
@@ -57,6 +68,34 @@ export const CERTIFICATIONS_DATA: CertificationItem[] = [
 
 export const EXPERIENCE_DATA: ExperienceItem[] = [
   {
+    period: '11/2025 — Present',
+    role: {
+      [LOCALES.VI]: 'Frontend Engineer',
+      [LOCALES.EN]: 'Frontend Engineer',
+    },
+    organization: 'Mebisoft',
+    highlight: {
+      [LOCALES.VI]:
+        'Phát triển các nền tảng doanh nghiệp quy mô lớn gồm DAT Enterprise CRM & Omnichannel (40+ module, 150+ nhân sự) và Hệ thống vận hành nhân sự nội bộ (~30 module, 100+ nhân sự). Xây dựng thư viện Common Component dùng chung trên Ant Design v6, phát triển các module Nhân viên, Khách hàng, Tiềm năng, Cơ hội, Dashboard dữ liệu lớn, bộ lọc đồng bộ URL kèm AbortController và phân quyền RBAC.',
+      [LOCALES.EN]:
+        'Engineered enterprise-scale platforms including DAT Enterprise CRM & Omnichannel (40+ modules, 150+ staff) and the Internal HR Operations System (~30 modules, 100+ staff). Built reusable Ant Design v6 common component libraries, delivered Employees, Customers, Leads, Opportunities, and analytics dashboard modules, URL-synced filters with AbortController, and RBAC workflows.',
+    },
+  },
+  {
+    period: '10/2025 — 12/2025',
+    role: {
+      [LOCALES.VI]: 'Freelance Full-Stack Developer (Remote)',
+      [LOCALES.EN]: 'Freelance Full-Stack Developer (Remote)',
+    },
+    organization: 'WISDOMROBOTICS COMPANY LIMITED · Trạm Điện Xanh',
+    highlight: {
+      [LOCALES.VI]:
+        'Làm việc Full-Stack từ xa xây dựng ứng dụng Khách hàng & Admin bằng React Native (Expo), NativeWind cùng Backend Java Spring Boot (quản lý trạm sạc, điều khiển nguồn điện), kiểm thử Postman, tối ưu UX và tham gia quy trình build/release APK lên Google Play.',
+      [LOCALES.EN]:
+        'Remote Full-Stack development of Customer & Admin mobile apps with React Native (Expo) and NativeWind alongside Java Spring Boot REST APIs (charging station management and power control), validated endpoints via Postman, refined UX flows, and supported APK build and Google Play release.',
+    },
+  },
+  {
     period: '01/07/2025 — 26/07/2025',
     role: {
       [LOCALES.VI]: 'First Cloud Journey Trainee (Thực tập sinh)',
@@ -68,20 +107,6 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
         'Tham gia chương trình thực tập First Cloud Journey và hoàn thành workshop cuối kỳ thiết kế, triển khai kiến trúc mạng multi-VPC theo mô hình hub-and-spoke với AWS Transit Gateway, VPC, EC2 và Security Groups.',
       [LOCALES.EN]:
         'Completed the First Cloud Journey internship and delivered the capstone workshop designing and deploying a hub-and-spoke multi-VPC network architecture using AWS Transit Gateway, VPC, EC2, and Security Groups.',
-    },
-  },
-  {
-    period: '2024 — Present',
-    role: {
-      [LOCALES.VI]: 'Frontend Engineer',
-      [LOCALES.EN]: 'Frontend Engineer',
-    },
-    organization: 'Production Platform (40+ Modules)',
-    highlight: {
-      [LOCALES.VI]:
-        'Xây dựng và tối ưu các ứng dụng web quy mô lớn bằng React.js, Next.js và TypeScript; làm việc chặt chẽ cùng Designer, Backend và DevOps để bàn giao các luồng nghiệp vụ đa bước và realtime ổn định.',
-      [LOCALES.EN]:
-        'Engineered and scaled complex React.js / Next.js / TypeScript platforms with 40+ modules; collaborated closely with Designers, Backend, and DevOps to deliver reliable multi-step workflows and realtime features.',
     },
   },
 ];
