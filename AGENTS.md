@@ -35,13 +35,19 @@ This document is the primary entry point for all AI coding agents and human cont
 4. **No magic string comparisons**: All domain states, DOM tag names, and commands must be declared as `as const` objects in `src/shared/constants/` or `src/shared/config/`.
 5. **Respect feature boundaries**: `shared/` must never import from `features/`; cross-feature imports must go through the target feature's `index.ts`.
 6. **Three.js / R3F performance**: Never allocate `new THREE.*` or call `setState` inside `useFrame`; always `.dispose()` manually created `Geometry`, `Material`, and `Texture` instances.
-7. **Theme & i18n parity**: Keep all UI strings synchronized in `vi.json` and `en.json`; always use semantic Tailwind tokens (`bg-card`, `text-ink`, `text-pine`, etc.) instead of hardcoded hex colors in JSX.
+7. **Theme, Tailwind v4 canonical classes & i18n parity**: Keep all UI strings synchronized in `vi.json` and `en.json`; always use semantic Tailwind tokens (`bg-card`, `text-ink`, `text-pine`, etc.) instead of hardcoded hex colors in JSX, and prefer Tailwind v4 canonical spacing utilities (e.g., `-left-5.25` instead of `-left-[21px]`) over unnecessary arbitrary values.
 
 ---
 
 ## 4. Verification Commands
 
-Run all checks before committing or opening a pull request:
+Both `.husky/pre-commit` and `.husky/pre-push` automatically enforce full-project `format:check`, strict `lint` (`--max-warnings 0`), and `build` (`tsc -b && vite build`), halting immediately at the first violation. Run manually with:
+
+```powershell
+npm run check
+```
+
+Or step-by-step:
 
 ```powershell
 npm run format:check

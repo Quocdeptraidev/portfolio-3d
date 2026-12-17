@@ -1,10 +1,12 @@
 import { Moon, Sun } from 'lucide-react';
-import { useSceneStore } from '@/features/scene';
+import { InspectorPanel } from '@/features/portfolio';
+import { useCameraController, useSceneStore } from '@/features/scene';
 import { getTranslations, type Locale } from '@/i18n';
-import { getHotspotById, HOTSPOTS } from '@/shared/config/hotspots';
+import { HOTSPOTS } from '@/shared/config/hotspots';
 import { TIME_OF_DAY } from '@/shared/constants';
 import { cn } from '@/shared/utils/cn';
 import { CameraToolbar } from './CameraToolbar';
+import { WelcomeModal } from './WelcomeModal';
 
 interface HudOverlayProps {
   locale: Locale;
@@ -14,15 +16,13 @@ interface HudOverlayProps {
 export function HudOverlay({ locale, onToggleLocale }: HudOverlayProps) {
   const timeOfDay = useSceneStore((state) => state.timeOfDay);
   const activeHotspot = useSceneStore((state) => state.activeHotspot);
-  const toggleTimeOfDay = useSceneStore((state) => state.toggleTimeOfDay);
-  const selectHotspot = useSceneStore((state) => state.selectHotspot);
+  const { toggleTimeOfDay, selectHotspot } = useCameraController();
 
   const t = getTranslations(locale);
   const isDay = timeOfDay === TIME_OF_DAY.DAY;
-  const currentHotspot = activeHotspot ? getHotspotById(activeHotspot) : null;
 
   return (
-    <div className="pointer-events-none absolute inset-0 flex flex-col justify-between p-4 sm:px-8 sm:py-6">
+    <div className="pointer-events-none absolute inset-0 flex flex-col justify-between gap-3 p-4 sm:px-8 sm:py-6">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-col gap-1">
           <div className="flex items-baseline gap-3">
@@ -41,7 +41,8 @@ export function HudOverlay({ locale, onToggleLocale }: HudOverlayProps) {
             type="button"
             className="inline-flex items-center rounded-card border border-card-border bg-card px-3.5 py-2.5 text-xs font-semibold text-ink shadow-soft"
             onClick={onToggleLocale}
-            aria-label="Switch language"
+            aria-label={t.time.switchLanguage}
+            title={t.time.switchLanguage}
           >
             {locale.toUpperCase()}
           </button>
@@ -58,19 +59,12 @@ export function HudOverlay({ locale, onToggleLocale }: HudOverlayProps) {
         </div>
       </header>
 
+      <div className="flex flex-1 items-center justify-center sm:justify-end">
+        <InspectorPanel locale={locale} />
+      </div>
+
       <footer className="flex flex-col items-center gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div className="hidden w-44 sm:block">
-          {currentHotspot && (
-            <aside className="pointer-events-auto rounded-card border border-card-border bg-card px-4 py-3 shadow-soft backdrop-blur-sm">
-              <p className="m-0 font-display text-sm font-bold text-ink">
-                {currentHotspot.objectName}
-              </p>
-              <p className="mt-1 mb-0 text-[11px] leading-relaxed text-ink-muted">
-                {currentHotspot.shortDescription}
-              </p>
-            </aside>
-          )}
-        </div>
+        <div className="hidden sm:block sm:w-44" />
 
         <nav
           className="pointer-events-auto flex flex-wrap items-center justify-center gap-2 rounded-card border border-card-border bg-card p-2 shadow-soft backdrop-blur-sm"
@@ -98,6 +92,8 @@ export function HudOverlay({ locale, onToggleLocale }: HudOverlayProps) {
           <CameraToolbar locale={locale} />
         </div>
       </footer>
+
+      <WelcomeModal locale={locale} />
     </div>
   );
 }
