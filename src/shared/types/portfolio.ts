@@ -1,6 +1,10 @@
-export type TimeOfDay = 'day' | 'night';
+import type { HOTSPOT_IDS, LOCALES, TIME_OF_DAY } from '@/shared/constants/app';
 
-export type HotspotId = 'about' | 'projects' | 'skills' | 'experience' | 'contact';
+export type TimeOfDay = (typeof TIME_OF_DAY)[keyof typeof TIME_OF_DAY];
+
+export type Locale = (typeof LOCALES)[keyof typeof LOCALES];
+
+export type HotspotId = (typeof HOTSPOT_IDS)[keyof typeof HOTSPOT_IDS];
 
 export type Vec3 = [number, number, number];
 
