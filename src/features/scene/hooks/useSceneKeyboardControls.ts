@@ -23,42 +23,29 @@ export function useSceneKeyboardControls() {
   } = useCameraController();
 
   useEffect(() => {
+    const keyActions: Record<string, () => void> = {
+      [KEYBOARD_SHORTCUTS.rotateLeft]: rotateLeft,
+      [KEYBOARD_SHORTCUTS.rotateRight]: rotateRight,
+      [KEYBOARD_SHORTCUTS.resetView]: resetView,
+      [KEYBOARD_SHORTCUTS.toggleTimeOfDay]: toggleTimeOfDay,
+      [KEYBOARD_SHORTCUTS.clearHotspot]: clearHotspot,
+    };
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       if (isTypingTarget(event.target)) return;
 
       const key = event.key.toLowerCase();
 
-      if (key === KEYBOARD_SHORTCUTS.rotateLeft) {
-        rotateLeft();
+      const mappedAction = keyActions[key];
+      if (mappedAction) {
+        mappedAction();
         return;
       }
 
-      if (key === KEYBOARD_SHORTCUTS.rotateRight) {
-        rotateRight();
-        return;
-      }
-
-      if (key === KEYBOARD_SHORTCUTS.resetView) {
-        resetView();
-        return;
-      }
-
-      if (key === KEYBOARD_SHORTCUTS.toggleTimeOfDay) {
-        toggleTimeOfDay();
-        return;
-      }
-
-      if (key === KEYBOARD_SHORTCUTS.clearHotspot) {
-        clearHotspot();
-        return;
-      }
-
-      if (key === KEYBOARD_SHORTCUTS.togglePause) {
-        if (!isInteractiveTarget(event.target)) {
-          event.preventDefault();
-          togglePause();
-        }
+      if (key === KEYBOARD_SHORTCUTS.togglePause && !isInteractiveTarget(event.target)) {
+        event.preventDefault();
+        togglePause();
         return;
       }
 

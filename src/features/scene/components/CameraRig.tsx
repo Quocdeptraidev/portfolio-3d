@@ -7,9 +7,15 @@ import { useSceneStore } from '@/features/scene/store/useSceneStore';
 import { CAMERA_COMMANDS } from '@/shared/config/controls';
 import { getHotspotById } from '@/shared/config/hotspots';
 import { CAMERA_LIMITS, DEFAULT_CAMERA_PRESET } from '@/shared/constants/scene';
+import type { CameraPreset, HotspotId } from '@/shared/types/portfolio';
 
 const Y_AXIS = new THREE.Vector3(0, 1, 0);
 const tempOffset = new THREE.Vector3();
+
+function resolveCameraPreset(activeHotspot: HotspotId | null): CameraPreset {
+  if (!activeHotspot) return DEFAULT_CAMERA_PRESET;
+  return getHotspotById(activeHotspot)?.camera ?? DEFAULT_CAMERA_PRESET;
+}
 
 export function CameraRig() {
   const controlsRef = useRef<ComponentRef<typeof OrbitControls>>(null);
@@ -28,18 +34,10 @@ export function CameraRig() {
 
   // Focus mượt khi chọn hoặc bỏ chọn một hotspot
   useEffect(() => {
-    if (activeHotspot) {
-      const hotspot = getHotspotById(activeHotspot);
-      if (hotspot) {
-        desiredPositionRef.current.set(...hotspot.camera.position);
-        desiredTargetRef.current.set(...hotspot.camera.target);
-        isTransitioningRef.current = true;
-      }
-    } else {
-      desiredPositionRef.current.set(...DEFAULT_CAMERA_PRESET.position);
-      desiredTargetRef.current.set(...DEFAULT_CAMERA_PRESET.target);
-      isTransitioningRef.current = true;
-    }
+    const preset = resolveCameraPreset(activeHotspot);
+    desiredPositionRef.current.set(...preset.position);
+    desiredTargetRef.current.set(...preset.target);
+    isTransitioningRef.current = true;
   }, [activeHotspot]);
 
   // Thực thi lệnh xoay / đặt lại từ useCameraController

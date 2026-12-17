@@ -21,7 +21,7 @@ export function TeaCorner() {
     for (let i = 0; i < STEAM_OFFSETS.length; i++) {
       const puff = steamRefs.current[i];
       if (!puff) continue;
-      const cycle = ((t * 0.45 + STEAM_OFFSETS[i] * 0.25) % 1 + 1) % 1;
+      const cycle = (((t * 0.45 + STEAM_OFFSETS[i] * 0.25) % 1) + 1) % 1;
       puff.position.y = 0.68 + cycle * 0.45;
       puff.position.x = -0.08 + Math.sin(t * 1.8 + i) * 0.04;
       const scale = 0.6 + cycle * 0.9;

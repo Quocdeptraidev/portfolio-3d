@@ -1,14 +1,22 @@
 import { useEffect, useMemo } from 'react';
 import { createGrassTexture, createWoodTexture } from '@/shared/utils/proceduralTextures';
 
-const STEPPING_STONES: Array<{ pos: [number, number, number]; scale: [number, number, number]; rotY: number }> = [
+const STEPPING_STONES: Array<{
+  pos: [number, number, number];
+  scale: [number, number, number];
+  rotY: number;
+}> = [
   { pos: [0.4, 0.04, 3.1], scale: [1.15, 0.08, 0.55], rotY: 0.08 },
   { pos: [0.65, 0.04, 4.0], scale: [1.05, 0.08, 0.52], rotY: -0.1 },
   { pos: [1.05, 0.04, 4.9], scale: [1.1, 0.08, 0.54], rotY: 0.14 },
   { pos: [1.55, 0.04, 5.75], scale: [0.95, 0.08, 0.48], rotY: -0.05 },
 ];
 
-const PEBBLES: Array<{ pos: [number, number, number]; scale: [number, number, number]; color: string }> = [
+const PEBBLES: Array<{
+  pos: [number, number, number];
+  scale: [number, number, number];
+  color: string;
+}> = [
   { pos: [-3.8, 0.12, 3.4], scale: [0.55, 0.28, 0.42], color: '#a5a196' },
   { pos: [-3.2, 0.09, 3.9], scale: [0.32, 0.2, 0.28], color: '#8f8b80' },
   { pos: [4.1, 0.14, 2.7], scale: [0.62, 0.3, 0.48], color: '#9c988d' },
@@ -76,13 +84,7 @@ export function TerrainBase() {
 
       {/* Lối đi lát ván gỗ dẫn ra hiên trước */}
       {STEPPING_STONES.map((step, index) => (
-        <mesh
-          key={index}
-          position={step.pos}
-          rotation={[0, step.rotY, 0]}
-          receiveShadow
-          castShadow
-        >
+        <mesh key={index} position={step.pos} rotation={[0, step.rotY, 0]} receiveShadow castShadow>
           <boxGeometry args={step.scale} />
           <meshStandardMaterial map={woodTexture} roughness={0.86} />
         </mesh>
@@ -90,13 +92,7 @@ export function TerrainBase() {
 
       {/* Đá cuội bo tròn điểm xuyết tự nhiên */}
       {PEBBLES.map((pebble, index) => (
-        <mesh
-          key={index}
-          position={pebble.pos}
-          scale={pebble.scale}
-          castShadow
-          receiveShadow
-        >
+        <mesh key={index} position={pebble.pos} scale={pebble.scale} castShadow receiveShadow>
           <dodecahedronGeometry args={[1, 1]} />
           <meshStandardMaterial color={pebble.color} roughness={0.95} />
         </mesh>

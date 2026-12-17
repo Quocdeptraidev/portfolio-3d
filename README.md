@@ -92,16 +92,16 @@ You do **not** need to modify the 3D rendering core to personalize your portfoli
 
 ## Available Scripts
 
-| Command | Description |
-| :--- | :--- |
-| `npm run dev` | Start Vite development server |
-| `npm run build` | Type-check and build production bundle |
-| `npm run preview` | Preview production build locally |
-| `npm run typecheck` | Run TypeScript type checking (`tsc -b --noEmit`) |
-| `npm run lint` | Run ESLint across the codebase |
-| `npm run lint:fix` | Automatically fix ESLint issues |
-| `npm run format` | Format codebase with Prettier |
-| `npm run format:check` | Check Prettier formatting |
+| Command                | Description                                      |
+| :--------------------- | :----------------------------------------------- |
+| `npm run dev`          | Start Vite development server                    |
+| `npm run build`        | Type-check and build production bundle           |
+| `npm run preview`      | Preview production build locally                 |
+| `npm run typecheck`    | Run TypeScript type checking (`tsc -b --noEmit`) |
+| `npm run lint`         | Run ESLint across the codebase                   |
+| `npm run lint:fix`     | Automatically fix ESLint issues                  |
+| `npm run format`       | Format codebase with Prettier                    |
+| `npm run format:check` | Check Prettier formatting                        |
 
 ---
 

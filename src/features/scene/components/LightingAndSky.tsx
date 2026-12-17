@@ -75,7 +75,12 @@ export function LightingAndSky() {
 
     // Ánh sáng bán cầu trời / đất
     if (hemiRef.current) {
-      hemiRef.current.intensity = damp(hemiRef.current.intensity, isDay ? 0.65 : 0.35, speed, delta);
+      hemiRef.current.intensity = damp(
+        hemiRef.current.intensity,
+        isDay ? 0.65 : 0.35,
+        speed,
+        delta,
+      );
       hemiRef.current.color.lerp(isDay ? DAY_HEMI_SKY : NIGHT_HEMI_SKY, lerpFactor);
       hemiRef.current.groundColor.lerp(isDay ? DAY_HEMI_GROUND : NIGHT_HEMI_GROUND, lerpFactor);
     }
