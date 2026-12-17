@@ -32,9 +32,21 @@ Examples:
 
 ---
 
-## 3. Quality Gates Before Commit / PR
+## 3. Quality Gates Before Commit / Push / PR
 
-Husky (`.husky/pre-commit`) automatically enforces `lint` and `typecheck`. Before opening a pull request, ensure all four checks pass cleanly:
+Husky (`.husky/pre-commit` and `.husky/pre-push`) automatically enforces the full quality gate on **every commit and every push**, stopping immediately on the first violation until all issues are fixed:
+
+1. **Format check** (`npm run format:check`) — blocks if any file violates Prettier rules.
+2. **Strict lint** (`npm run lint`, with `--max-warnings 0`) — blocks on any ESLint error or warning.
+3. **Full project build** (`npm run build`, running `tsc -b && vite build`) — blocks on any TypeScript or production bundle error.
+
+You can also run the full gate manually in one command:
+
+```powershell
+npm run check
+```
+
+Or run each check individually:
 
 ```powershell
 npm run format:check

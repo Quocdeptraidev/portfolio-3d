@@ -11,6 +11,9 @@ logs/
 *.log
 npm-debug.log*
 
+# Local private plans & notes (never push)
+docs/local/
+
 # Editor & OS
 .vscode/*
 !.vscode/extensions.json

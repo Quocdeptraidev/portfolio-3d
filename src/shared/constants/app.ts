@@ -15,3 +15,19 @@ export const HOTSPOT_IDS = {
   EXPERIENCE: 'experience',
   CONTACT: 'contact',
 } as const;
+
+export const PROJECT_SOURCE = {
+  GITHUB: 'github',
+  COMPANY: 'company',
+} as const;
+
+export const PROJECT_FILTER = {
+  ALL: 'all',
+  GITHUB: PROJECT_SOURCE.GITHUB,
+  COMPANY: PROJECT_SOURCE.COMPANY,
+} as const;
+
+export const DEMO_TYPE = {
+  LIVE: 'live',
+  VIDEO: 'video',
+} as const;

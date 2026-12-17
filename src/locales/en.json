@@ -1,20 +1,21 @@
 {
   "brand": {
-    "name": "Cozy Studio",
+    "name": "Viet Quoc",
     "tag": "PORTFOLIO · DA LAT",
-    "subtitle": "A quiet corner, clean code, and crafted interactive experiences."
+    "subtitle": "Frontend Engineer · Clean code, scalable products, and cozy interactive craft."
   },
   "time": {
     "day": "Soft morning sun",
     "night": "Gentle night",
-    "toggleLabel": "Switch day and night lighting"
+    "toggleLabel": "Switch day and night lighting",
+    "switchLanguage": "Switch language Vietnamese / English"
   },
   "controls": {
     "rotateLeft": "Rotate left (Q)",
     "rotateRight": "Rotate right (E)",
     "resetView": "Reset camera view (R)",
-    "pause": "Pause motion",
-    "play": "Resume motion"
+    "pause": "Pause motion (Space)",
+    "play": "Resume motion (Space)"
   },
   "nav": {
     "ariaLabel": "Portfolio section navigation",
@@ -23,6 +24,35 @@
     "skills": "Skills",
     "experience": "Journey",
     "contact": "Contact"
+  },
+  "welcome": {
+    "badge": "A PEACEFUL BEGINNING",
+    "title": "Good morning, Da Lat",
+    "body": "The little wooden studio among the pines is awake. Orbit freely, switch between soft morning sun and gentle night, and click any object to explore Nguyen Viet Quoc's portfolio.",
+    "hintClick": "Click any 3D object or use the bottom bar to explore",
+    "hintKeys": "Shortcuts: Q / E rotate · R reset · T day/night · 1–5 jump to section",
+    "cta": "Explore Studio"
+  },
+  "panel": {
+    "close": "Close details panel",
+    "filterAll": "All",
+    "filterGithub": "Personal (GitHub)",
+    "filterCompany": "Company (Private)",
+    "badgeGithub": "Open Source · GitHub",
+    "badgePersonalPrivate": "Personal · Private",
+    "badgeCompany": "Company · Private",
+    "viewDemo": "Live Demo",
+    "viewVideoDemo": "Video Demo",
+    "viewSource": "Source",
+    "viewCertificate": "Certificate",
+    "certificationsTitle": "Certifications & Badges",
+    "verifyCredential": "Verify on Credly",
+    "privateNote": "Private company project",
+    "personalPrivateNote": "Private personal project · In progress",
+    "copyEmail": "Copy Email",
+    "copied": "Copied!",
+    "sendEmail": "Send Email",
+    "contactIntro": "Open to discussing Frontend Engineer roles, scalable web architectures, and interesting collaborations."
   },
   "scene": {
     "ariaLabel": "3D Scene viewport",

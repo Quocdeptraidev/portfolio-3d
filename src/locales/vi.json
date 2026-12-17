@@ -1,20 +1,21 @@
 {
   "brand": {
-    "name": "Studio Nhỏ",
+    "name": "Viet Quoc",
     "tag": "PORTFOLIO · ĐÀ LẠT",
-    "subtitle": "Một góc nhỏ, vài dòng code và những sản phẩm chỉn chu."
+    "subtitle": "Frontend Engineer · Một góc nhỏ, vài dòng code và những sản phẩm chỉn chu."
   },
   "time": {
     "day": "Nắng nhẹ, se lạnh",
     "night": "Đêm dịu dàng",
-    "toggleLabel": "Chuyển đổi chế độ ánh sáng ngày hoặc đêm"
+    "toggleLabel": "Chuyển đổi chế độ ánh sáng ngày hoặc đêm",
+    "switchLanguage": "Chuyển đổi ngôn ngữ Tiếng Việt / Tiếng Anh"
   },
   "controls": {
     "rotateLeft": "Xoay trái (Q)",
     "rotateRight": "Xoay phải (E)",
     "resetView": "Đặt lại góc nhìn (R)",
-    "pause": "Tạm dừng chuyển động",
-    "play": "Tiếp tục chuyển động"
+    "pause": "Tạm dừng chuyển động (Space)",
+    "play": "Tiếp tục chuyển động (Space)"
   },
   "nav": {
     "ariaLabel": "Điều hướng khu vực portfolio",
@@ -23,6 +24,35 @@
     "skills": "Kỹ năng",
     "experience": "Hành trình",
     "contact": "Liên hệ"
+  },
+  "welcome": {
+    "badge": "MỘT KHỞI ĐẦU BÌNH YÊN",
+    "title": "Chào buổi sáng, Đà Lạt",
+    "body": "Góc studio nhỏ đã thức giấc giữa đồi thông. Bạn có thể xoay góc nhìn, đổi nắng sáng sang đêm dịu và chạm vào từng đồ vật để khám phá hồ sơ của Nguyễn Viết Quốc.",
+    "hintClick": "Chạm vào đồ vật hoặc chọn thanh dưới để khám phá",
+    "hintKeys": "Phím tắt: Q / E xoay · R đặt lại · T ngày/đêm · 1–5 chọn mục",
+    "cta": "Bắt đầu khám phá"
+  },
+  "panel": {
+    "close": "Đóng bảng thông tin",
+    "filterAll": "Tất cả",
+    "filterGithub": "Cá nhân (GitHub)",
+    "filterCompany": "Công ty (Private)",
+    "badgeGithub": "Open Source · GitHub",
+    "badgePersonalPrivate": "Cá nhân · Private",
+    "badgeCompany": "Công ty · Private",
+    "viewDemo": "Xem Demo",
+    "viewVideoDemo": "Video Demo",
+    "viewSource": "Mã nguồn",
+    "viewCertificate": "Chứng nhận",
+    "certificationsTitle": "Chứng nhận & Huy hiệu",
+    "verifyCredential": "Xác thực Credly",
+    "privateNote": "Dự án nội bộ công ty",
+    "personalPrivateNote": "Dự án cá nhân · Đang phát triển",
+    "copyEmail": "Sao chép Email",
+    "copied": "Đã sao chép!",
+    "sendEmail": "Gửi Email ngay",
+    "contactIntro": "Luôn cởi mở trao đổi về cơ hội Frontend Engineer, sản phẩm web quy mô lớn hoặc cộng tác dự án thú vị."
   },
   "scene": {
     "ariaLabel": "Khu vực hiển thị cảnh 3D",

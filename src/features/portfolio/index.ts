@@ -1,1 +1,1 @@
-export {};
+export { InspectorPanel } from './components/InspectorPanel';
