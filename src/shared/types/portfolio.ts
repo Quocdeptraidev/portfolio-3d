@@ -62,6 +62,7 @@ export interface ProjectItem {
   source: ProjectSource;
   role: LocalizedText;
   summary: LocalizedText;
+  highlights?: LocalizedText[];
   tags: string[];
   year: string;
   demoUrl?: HttpsUrl;

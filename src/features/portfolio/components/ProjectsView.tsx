@@ -1,9 +1,15 @@
-import { Award, Building2, ExternalLink, Github, Lock, PlayCircle } from 'lucide-react';
+import { Award, Building2, ExternalLink, Github, Lock, PlayCircle, Smartphone } from 'lucide-react';
 import { type ComponentType, useState } from 'react';
 import { getTranslations, type Locale } from '@/i18n';
-import { DEMO_TYPE, EXTERNAL_LINK_PROPS, PROJECT_FILTER, PROJECT_SOURCE } from '@/shared/constants';
+import {
+  DEMO_TYPE,
+  EXTERNAL_LINK_PROPS,
+  LOCALES,
+  PROJECT_FILTER,
+  PROJECT_SOURCE,
+} from '@/shared/constants';
 import { PROJECTS_DATA } from '@/shared/data/projects';
-import type { ProjectFilter, ProjectItem, ProjectSource } from '@/shared/types/portfolio';
+import type { DemoType, ProjectFilter, ProjectItem, ProjectSource } from '@/shared/types/portfolio';
 import { cn } from '@/shared/utils/cn';
 
 interface ProjectsViewProps {
@@ -14,6 +20,11 @@ interface ProjectBadgeMeta {
   label: string;
   Icon: ComponentType<{ className?: string }>;
   className: string;
+}
+
+interface DemoLinkMeta {
+  label: string;
+  Icon: ComponentType<{ className?: string }>;
 }
 
 const FILTER_OPTIONS: ProjectFilter[] = [
@@ -55,6 +66,21 @@ function getProjectBadgeMeta(
   };
 }
 
+function getDemoLinkMeta(
+  demoType: DemoType | undefined,
+  panelText: ReturnType<typeof getTranslations>['panel'],
+): DemoLinkMeta {
+  if (demoType === DEMO_TYPE.VIDEO) {
+    return { label: panelText.viewVideoDemo, Icon: PlayCircle };
+  }
+
+  if (demoType === DEMO_TYPE.APP) {
+    return { label: panelText.viewGooglePlay, Icon: Smartphone };
+  }
+
+  return { label: panelText.viewDemo, Icon: ExternalLink };
+}
+
 export function ProjectsView({ locale }: ProjectsViewProps) {
   const [activeFilter, setActiveFilter] = useState<ProjectFilter>(PROJECT_FILTER.ALL);
   const t = getTranslations(locale);
@@ -93,9 +119,10 @@ export function ProjectsView({ locale }: ProjectsViewProps) {
       <div className="flex flex-col gap-3">
         {visibleProjects.map((project) => {
           const isGithub = project.source === PROJECT_SOURCE.GITHUB;
-          const isVideoDemo = project.demoType === DEMO_TYPE.VIDEO;
           const badge = getProjectBadgeMeta(project.source, Boolean(project.repoUrl), t.panel);
           const BadgeIcon = badge.Icon;
+          const demoLink = getDemoLinkMeta(project.demoType, t.panel);
+          const DemoIcon = demoLink.Icon;
           const privateLabel = isGithub ? t.panel.personalPrivateNote : t.panel.privateNote;
           return (
             <article
@@ -128,6 +155,23 @@ export function ProjectsView({ locale }: ProjectsViewProps) {
                 {project.summary[locale]}
               </p>
 
+              {project.highlights && project.highlights.length > 0 && (
+                <ul className="m-0 flex list-none flex-col gap-1 p-0">
+                  {project.highlights.map((item) => (
+                    <li
+                      key={item[LOCALES.EN]}
+                      className="flex items-start gap-2 text-[11px] leading-relaxed text-ink-muted"
+                    >
+                      <span
+                        className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-pine"
+                        aria-hidden="true"
+                      />
+                      <span>{item[locale]}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
               <div className="flex flex-wrap gap-1.5">
                 {project.tags.map((tag) => (
                   <span
@@ -146,12 +190,8 @@ export function ProjectsView({ locale }: ProjectsViewProps) {
                     {...EXTERNAL_LINK_PROPS}
                     className="inline-flex items-center gap-1 text-pine underline-offset-2 hover:underline"
                   >
-                    {isVideoDemo ? (
-                      <PlayCircle className="h-3 w-3" />
-                    ) : (
-                      <ExternalLink className="h-3 w-3" />
-                    )}
-                    {isVideoDemo ? t.panel.viewVideoDemo : t.panel.viewDemo}
+                    <DemoIcon className="h-3 w-3" />
+                    {demoLink.label}
                   </a>
                 )}
                 {project.repoUrl && (

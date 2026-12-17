@@ -30,6 +30,8 @@ export const EXTERNAL_LINKS = {
       'https://drive.google.com/drive/folders/1okDP_Osnf0vVKFso-5l1_gyGOm_VAIc9',
     SUPPORT_HOME_BOT_REPO: 'https://github.com/Quocdeptraidev/support-home-bot',
     DALAT_PORTFOLIO_REPO: 'https://github.com/Quocdeptraidev',
+    TRAM_DIEN_XANH_PLAY_STORE:
+      'https://play.google.com/store/apps/details?id=com.tramdienxanh.customer',
   },
   CERTIFICATIONS: {
     AWS_WELL_ARCHITECTED_CREDLY:
