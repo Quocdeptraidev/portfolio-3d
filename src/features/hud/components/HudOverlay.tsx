@@ -52,11 +52,7 @@ export function HudOverlay({ locale, onToggleLocale }: HudOverlayProps) {
             onClick={toggleTimeOfDay}
             aria-label={t.time.toggleLabel}
           >
-            {isDay ? (
-              <Sun className="h-4 w-4 text-sun" />
-            ) : (
-              <Moon className="h-4 w-4 text-sun" />
-            )}
+            {isDay ? <Sun className="h-4 w-4 text-sun" /> : <Moon className="h-4 w-4 text-sun" />}
             <span>{isDay ? t.time.day : t.time.night}</span>
           </button>
         </div>

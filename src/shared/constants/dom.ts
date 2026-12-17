@@ -12,7 +12,4 @@ export const TYPING_TAGS: ReadonlySet<string> = new Set([
   HTML_TAGS.SELECT,
 ]);
 
-export const INTERACTIVE_TAGS: ReadonlySet<string> = new Set([
-  HTML_TAGS.BUTTON,
-  HTML_TAGS.ANCHOR,
-]);
+export const INTERACTIVE_TAGS: ReadonlySet<string> = new Set([HTML_TAGS.BUTTON, HTML_TAGS.ANCHOR]);

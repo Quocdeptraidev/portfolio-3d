@@ -14,6 +14,12 @@ interface InteractiveMeshProps {
   children: ReactNode;
 }
 
+function getRingTargetOpacity(isActive: boolean, isHovered: boolean): number {
+  if (isActive) return 0.72;
+  if (isHovered) return 0.45;
+  return 0;
+}
+
 /**
  * Wrapper tái sử dụng cho mọi cụm vật thể 3D có thể chạm/click:
  * - Đổi con trỏ pointer khi hover
@@ -54,7 +60,7 @@ export function InteractiveMesh({
     }
 
     if (ringMatRef.current) {
-      const targetOpacity = isActive ? 0.72 : isHovered ? 0.45 : 0;
+      const targetOpacity = getRingTargetOpacity(isActive, isHovered);
       ringMatRef.current.opacity = damp(ringMatRef.current.opacity, targetOpacity, 9, delta);
     }
   });
