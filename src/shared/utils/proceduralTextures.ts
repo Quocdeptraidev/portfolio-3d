@@ -28,7 +28,6 @@ export function createGrassTexture(): THREE.CanvasTexture {
     ctx.fillStyle = '#8ea276';
     ctx.fillRect(0, 0, size, size);
 
-    // Chấm cỏ mềm với seed cố định để kết quả ổn định giữa các lần tải
     let seed = 42;
     const nextRand = () => {
       seed = (seed * 1664525 + 1013904223) % 4294967296;
@@ -60,7 +59,10 @@ export function createGrassTexture(): THREE.CanvasTexture {
  * Tạo procedural texture vân gỗ thông ấm áp cho sàn, bậc thang và nhà gỗ.
  * Caller cần gọi `texture.dispose()` khi unmount.
  */
-export function createWoodTexture(baseColor = '#c9a277', grainColor = '#b48a5f'): THREE.CanvasTexture {
+export function createWoodTexture(
+  baseColor = '#c9a277',
+  grainColor = '#b48a5f',
+): THREE.CanvasTexture {
   const size = 256;
   const { canvas, ctx } = createOffscreenCanvas(size, size);
 
@@ -68,7 +70,6 @@ export function createWoodTexture(baseColor = '#c9a277', grainColor = '#b48a5f')
     ctx.fillStyle = baseColor;
     ctx.fillRect(0, 0, size, size);
 
-    // Các sọc vân gỗ mảnh
     ctx.strokeStyle = grainColor;
     ctx.globalAlpha = 0.35;
     for (let y = 0; y < size; y += 6) {
@@ -82,7 +83,6 @@ export function createWoodTexture(baseColor = '#c9a277', grainColor = '#b48a5f')
       ctx.stroke();
     }
 
-    // Khe ván ghép
     ctx.globalAlpha = 0.25;
     ctx.strokeStyle = '#6f5236';
     ctx.lineWidth = 1.5;
@@ -97,6 +97,153 @@ export function createWoodTexture(baseColor = '#c9a277', grainColor = '#b48a5f')
   const texture = new THREE.CanvasTexture(canvas);
   texture.wrapS = THREE.RepeatWrapping;
   texture.wrapT = THREE.RepeatWrapping;
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.needsUpdate = true;
+  return texture;
+}
+
+/**
+ * Tạo procedural texture màn hình code trên bàn làm việc.
+ * Caller cần gọi `texture.dispose()` khi unmount.
+ */
+export function createMonitorScreenTexture(): THREE.CanvasTexture {
+  const width = 256;
+  const height = 160;
+  const { canvas, ctx } = createOffscreenCanvas(width, height);
+
+  if (ctx) {
+    ctx.fillStyle = '#1f2933';
+    ctx.fillRect(0, 0, width, height);
+
+    // Thanh tiêu đề cửa sổ editor
+    ctx.fillStyle = '#293542';
+    ctx.fillRect(0, 0, width, 20);
+    const dotColors = ['#d78a60', '#e5c07b', '#8ca87a'];
+    dotColors.forEach((color, idx) => {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(12 + idx * 11, 10, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // Sidebar nhỏ bên trái
+    ctx.fillStyle = '#19222b';
+    ctx.fillRect(0, 20, 44, height - 20);
+    ctx.fillStyle = '#47596b';
+    for (let i = 0; i < 5; i++) {
+      ctx.fillRect(8, 30 + i * 16, 26, 5);
+    }
+
+    // Các dòng code syntax highlight
+    const lines: Array<{ indent: number; width: number; color: string }> = [
+      { indent: 0, width: 70, color: '#e69d73' },
+      { indent: 12, width: 110, color: '#8ca87a' },
+      { indent: 12, width: 85, color: '#ffcf86' },
+      { indent: 24, width: 120, color: '#d7e2ec' },
+      { indent: 24, width: 95, color: '#8ca87a' },
+      { indent: 12, width: 65, color: '#e69d73' },
+      { indent: 0, width: 40, color: '#ffcf86' },
+      { indent: 0, width: 95, color: '#9ec2ff' },
+      { indent: 12, width: 130, color: '#d7e2ec' },
+    ];
+
+    lines.forEach((line, idx) => {
+      ctx.fillStyle = line.color;
+      ctx.fillRect(54 + line.indent, 30 + idx * 13, line.width, 5);
+    });
+  }
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.needsUpdate = true;
+  return texture;
+}
+
+/**
+ * Tạo procedural texture bảng ghim gỗ bần (corkboard) với các giấy ghi chú pastel.
+ * Caller cần gọi `texture.dispose()` khi unmount.
+ */
+export function createPinboardTexture(): THREE.CanvasTexture {
+  const width = 256;
+  const height = 160;
+  const { canvas, ctx } = createOffscreenCanvas(width, height);
+
+  if (ctx) {
+    ctx.fillStyle = '#b98f66';
+    ctx.fillRect(0, 0, width, height);
+
+    // Các tờ ghi chú pastel
+    const notes = [
+      { x: 18, y: 18, w: 62, h: 56, color: '#fbf6e9', pin: '#d78a60' },
+      { x: 96, y: 24, w: 66, h: 52, color: '#e3ecd9', pin: '#657b56' },
+      { x: 176, y: 16, w: 60, h: 64, color: '#fce8d5', pin: '#c99a55' },
+      { x: 34, y: 90, w: 78, h: 50, color: '#f6eccb', pin: '#d78a60' },
+      { x: 132, y: 92, w: 94, h: 48, color: '#fbf6e9', pin: '#657b56' },
+    ];
+
+    notes.forEach((note) => {
+      ctx.fillStyle = 'rgba(65, 45, 28, 0.18)';
+      ctx.fillRect(note.x + 3, note.y + 4, note.w, note.h);
+
+      ctx.fillStyle = note.color;
+      ctx.fillRect(note.x, note.y, note.w, note.h);
+
+      // Vài dòng gạch giả chữ viết
+      ctx.fillStyle = 'rgba(79, 91, 69, 0.35)';
+      ctx.fillRect(note.x + 8, note.y + 18, note.w - 18, 4);
+      ctx.fillRect(note.x + 8, note.y + 28, note.w - 26, 4);
+      ctx.fillRect(note.x + 8, note.y + 38, note.w - 20, 4);
+
+      // Đinh ghim tròn nhỏ
+      ctx.fillStyle = note.pin;
+      ctx.beginPath();
+      ctx.arc(note.x + note.w / 2, note.y + 7, 4, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  }
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.needsUpdate = true;
+  return texture;
+}
+
+/**
+ * Tạo procedural texture tấm thảm dệt ấm áp giữa phòng Studio.
+ * Caller cần gọi `texture.dispose()` khi unmount.
+ */
+export function createRugTexture(): THREE.CanvasTexture {
+  const width = 256;
+  const height = 192;
+  const { canvas, ctx } = createOffscreenCanvas(width, height);
+
+  if (ctx) {
+    ctx.fillStyle = '#efe5d1';
+    ctx.fillRect(0, 0, width, height);
+
+    // Viền ngoài xanh rêu
+    ctx.strokeStyle = '#758b64';
+    ctx.lineWidth = 10;
+    ctx.strokeRect(14, 14, width - 28, height - 28);
+
+    // Viền trong cam đất
+    ctx.strokeStyle = '#d78a60';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(28, 28, width - 56, height - 56);
+
+    // Hoa văn thoi nhẹ ở giữa
+    ctx.strokeStyle = '#c99a55';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(width / 2, 48);
+    ctx.lineTo(width - 68, height / 2);
+    ctx.lineTo(width / 2, height - 48);
+    ctx.lineTo(68, height / 2);
+    ctx.closePath();
+    ctx.stroke();
+  }
+
+  const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.needsUpdate = true;
   return texture;
