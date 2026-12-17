@@ -1,0 +1,26 @@
+{
+  "brand": {
+    "name": "Cozy Studio",
+    "tag": "PORTFOLIO · DA LAT",
+    "subtitle": "A quiet corner, clean code, and crafted interactive experiences."
+  },
+  "time": {
+    "day": "Soft morning sun",
+    "night": "Gentle night",
+    "toggleLabel": "Switch day and night lighting"
+  },
+  "nav": {
+    "ariaLabel": "Portfolio section navigation",
+    "about": "About",
+    "projects": "Projects",
+    "skills": "Skills",
+    "experience": "Journey",
+    "contact": "Contact"
+  },
+  "scene": {
+    "ariaLabel": "3D Scene viewport",
+    "readyTitle": "3D Scene Viewport (Ready)",
+    "readyDescriptionDay": "Lighting: Soft morning sun (Day). Ready to install Three.js & React Three Fiber to build the Da Lat diorama.",
+    "readyDescriptionNight": "Lighting: Gentle night (Night). Ready to install Three.js & React Three Fiber to build the Da Lat diorama."
+  }
+}

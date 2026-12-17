@@ -1,0 +1,66 @@
+:root {
+  /* Typography */
+  --font-display: 'Nunito', sans-serif;
+  --font-body: 'Be Vietnam Pro', sans-serif;
+
+  /* Day Theme — Cozy Đà Lạt */
+  --bg-canvas: #d9dfd0;
+  --surface-card: #fbf6e9ed;
+  --surface-card-border: #fff9ed;
+  --surface-pill: #f4ecda;
+  --surface-pill-active: #657b56;
+
+  --text-primary: #4f5b45;
+  --text-secondary: #849078;
+  --text-on-accent: #fbf6e9;
+
+  --accent-pine: #657b56;
+  --accent-sun: #c99a55;
+  --accent-terracotta: #d78a60;
+
+  --shadow-soft: 0 6px 24px rgba(83, 96, 70, 0.08);
+  --radius-card: 18px;
+  --radius-pill: 999px;
+}
+
+[data-theme='night'] {
+  /* Night Theme — Đêm dịu dàng */
+  --bg-canvas: #1d2630;
+  --surface-card: rgba(31, 41, 52, 0.9);
+  --surface-card-border: rgba(255, 224, 178, 0.16);
+  --surface-pill: rgba(45, 58, 72, 0.92);
+  --surface-pill-active: #c99a55;
+
+  --text-primary: #f4ecda;
+  --text-secondary: #a8b5c2;
+  --text-on-accent: #1d2630;
+
+  --accent-pine: #8ca87a;
+  --accent-sun: #ffcf86;
+  --accent-terracotta: #e69d73;
+
+  --shadow-soft: 0 10px 30px rgba(9, 14, 20, 0.42);
+}
+
+/* Ánh xạ sang Tailwind v4 utility classes (vd: bg-card, text-ink, font-display, rounded-card) */
+@theme inline {
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+
+  --color-canvas: var(--bg-canvas);
+  --color-card: var(--surface-card);
+  --color-card-border: var(--surface-card-border);
+  --color-pill: var(--surface-pill);
+  --color-pill-active: var(--surface-pill-active);
+
+  --color-ink: var(--text-primary);
+  --color-ink-muted: var(--text-secondary);
+  --color-on-accent: var(--text-on-accent);
+
+  --color-pine: var(--accent-pine);
+  --color-sun: var(--accent-sun);
+  --color-terracotta: var(--accent-terracotta);
+
+  --radius-card: var(--radius-card);
+  --shadow-soft: var(--shadow-soft);
+}

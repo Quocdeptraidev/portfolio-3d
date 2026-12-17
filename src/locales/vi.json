@@ -1,0 +1,26 @@
+{
+  "brand": {
+    "name": "Studio Nhỏ",
+    "tag": "PORTFOLIO · ĐÀ LẠT",
+    "subtitle": "Một góc nhỏ, vài dòng code và những sản phẩm chỉn chu."
+  },
+  "time": {
+    "day": "Nắng nhẹ, se lạnh",
+    "night": "Đêm dịu dàng",
+    "toggleLabel": "Chuyển đổi chế độ ánh sáng ngày hoặc đêm"
+  },
+  "nav": {
+    "ariaLabel": "Điều hướng khu vực portfolio",
+    "about": "Giới thiệu",
+    "projects": "Dự án",
+    "skills": "Kỹ năng",
+    "experience": "Hành trình",
+    "contact": "Liên hệ"
+  },
+  "scene": {
+    "ariaLabel": "Khu vực hiển thị cảnh 3D",
+    "readyTitle": "Khu vực Scene 3D (Sẵn sàng)",
+    "readyDescriptionDay": "Chế độ ánh sáng: Nắng nhẹ, se lạnh (Ban ngày). Sẵn sàng cài Three.js & React Three Fiber để dựng diorama Đà Lạt.",
+    "readyDescriptionNight": "Chế độ ánh sáng: Đêm dịu dàng (Ban đêm). Sẵn sàng cài Three.js & React Three Fiber để dựng diorama Đà Lạt."
+  }
+}
