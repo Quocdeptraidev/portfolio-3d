@@ -1,2 +1,8 @@
 export { PortfolioCanvas } from './PortfolioCanvas';
-export { INITIAL_SCENE_STATE, type SceneState } from './store/sceneState';
+export { useCameraController, useSceneKeyboardControls } from './hooks';
+export {
+  useSceneStore,
+  type CameraCommand,
+  type SceneStoreState,
+} from './store/useSceneStore';
+export { CAMERA_COMMANDS, type CameraCommandType } from '@/shared/config/controls';

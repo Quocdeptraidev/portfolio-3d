@@ -1,4 +1,3 @@
-/**
- * Môi trường 3D: TerrainBase, PineTrees (InstancedMesh), Atmosphere.
- */
-export {};
+export { Atmosphere } from './Atmosphere';
+export { PineTrees } from './PineTrees';
+export { TerrainBase } from './TerrainBase';

@@ -9,6 +9,13 @@
     "night": "Đêm dịu dàng",
     "toggleLabel": "Chuyển đổi chế độ ánh sáng ngày hoặc đêm"
   },
+  "controls": {
+    "rotateLeft": "Xoay trái (Q)",
+    "rotateRight": "Xoay phải (E)",
+    "resetView": "Đặt lại góc nhìn (R)",
+    "pause": "Tạm dừng chuyển động",
+    "play": "Tiếp tục chuyển động"
+  },
   "nav": {
     "ariaLabel": "Điều hướng khu vực portfolio",
     "about": "Giới thiệu",
@@ -20,7 +27,7 @@
   "scene": {
     "ariaLabel": "Khu vực hiển thị cảnh 3D",
     "readyTitle": "Khu vực Scene 3D (Sẵn sàng)",
-    "readyDescriptionDay": "Chế độ ánh sáng: Nắng nhẹ, se lạnh (Ban ngày). Sẵn sàng cài Three.js & React Three Fiber để dựng diorama Đà Lạt.",
-    "readyDescriptionNight": "Chế độ ánh sáng: Đêm dịu dàng (Ban đêm). Sẵn sàng cài Three.js & React Three Fiber để dựng diorama Đà Lạt."
+    "readyDescriptionDay": "Chế độ ánh sáng: Nắng nhẹ, se lạnh (Ban ngày).",
+    "readyDescriptionNight": "Chế độ ánh sáng: Đêm dịu dàng (Ban đêm)."
   }
 }

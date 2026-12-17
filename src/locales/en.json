@@ -9,6 +9,13 @@
     "night": "Gentle night",
     "toggleLabel": "Switch day and night lighting"
   },
+  "controls": {
+    "rotateLeft": "Rotate left (Q)",
+    "rotateRight": "Rotate right (E)",
+    "resetView": "Reset camera view (R)",
+    "pause": "Pause motion",
+    "play": "Resume motion"
+  },
   "nav": {
     "ariaLabel": "Portfolio section navigation",
     "about": "About",
@@ -20,7 +27,7 @@
   "scene": {
     "ariaLabel": "3D Scene viewport",
     "readyTitle": "3D Scene Viewport (Ready)",
-    "readyDescriptionDay": "Lighting: Soft morning sun (Day). Ready to install Three.js & React Three Fiber to build the Da Lat diorama.",
-    "readyDescriptionNight": "Lighting: Gentle night (Night). Ready to install Three.js & React Three Fiber to build the Da Lat diorama."
+    "readyDescriptionDay": "Lighting: Soft morning sun (Day).",
+    "readyDescriptionNight": "Lighting: Gentle night (Night)."
   }
 }

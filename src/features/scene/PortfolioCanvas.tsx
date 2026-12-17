@@ -1,38 +1,46 @@
+import { Canvas } from '@react-three/fiber';
+import { Suspense } from 'react';
+import * as THREE from 'three';
+import { CameraRig, LightingAndSky } from '@/features/scene/components';
+import { Atmosphere, PineTrees, TerrainBase } from '@/features/scene/environment';
+import { useSceneStore } from '@/features/scene/store/useSceneStore';
 import { getTranslations, type Locale } from '@/i18n';
-import { getHotspotById } from '@/shared/config/hotspots';
-import type { HotspotId, TimeOfDay } from '@/shared/types/portfolio';
+import { DEFAULT_CAMERA_PRESET } from '@/shared/constants/scene';
 
 interface PortfolioCanvasProps {
-  timeOfDay: TimeOfDay;
-  activeHotspot: HotspotId | null;
   locale: Locale;
 }
 
-/**
- * Khung chờ cho <Canvas> của React Three Fiber.
- * Sau khi cài `three` + `@react-three/fiber`, component này sẽ render cảnh Diorama 3D.
- */
-export function PortfolioCanvas({ timeOfDay, activeHotspot, locale }: PortfolioCanvasProps) {
+export function PortfolioCanvas({ locale }: PortfolioCanvasProps) {
+  const selectHotspot = useSceneStore((state) => state.selectHotspot);
   const t = getTranslations(locale);
-  const currentHotspot = activeHotspot ? getHotspotById(activeHotspot) : null;
 
   return (
-    <div
-      className="absolute inset-0 grid place-items-center bg-canvas transition-colors duration-500"
-      aria-label={t.scene.ariaLabel}
-    >
-      <div className="max-w-md rounded-card border border-card-border bg-card px-8 py-6 text-center shadow-soft backdrop-blur-sm">
-        <h2 className="mb-2 font-display text-xl font-bold text-ink">
-          {currentHotspot ? currentHotspot.objectName : t.scene.readyTitle}
-        </h2>
-        <p className="m-0 text-xs leading-relaxed text-ink-muted">
-          {currentHotspot
-            ? currentHotspot.shortDescription
-            : timeOfDay === 'day'
-              ? t.scene.readyDescriptionDay
-              : t.scene.readyDescriptionNight}
-        </p>
-      </div>
+    <div className="absolute inset-0" aria-label={t.scene.ariaLabel}>
+      <Canvas
+        shadows
+        dpr={[1, 2]}
+        camera={{
+          position: DEFAULT_CAMERA_PRESET.position,
+          fov: 35,
+          near: 0.1,
+          far: 120,
+        }}
+        gl={{
+          antialias: true,
+          toneMapping: THREE.ACESFilmicToneMapping,
+          toneMappingExposure: 1.05,
+        }}
+        onPointerMissed={() => selectHotspot(null)}
+      >
+        <Suspense fallback={null}>
+          <LightingAndSky />
+          <CameraRig />
+          <TerrainBase />
+          <PineTrees />
+          <Atmosphere />
+        </Suspense>
+      </Canvas>
     </div>
   );
 }

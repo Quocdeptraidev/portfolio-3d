@@ -1,26 +1,25 @@
+import { Moon, Sun } from 'lucide-react';
+import { useSceneStore } from '@/features/scene';
 import { getTranslations, type Locale } from '@/i18n';
-import { HOTSPOTS } from '@/shared/config/hotspots';
-import type { HotspotId, TimeOfDay } from '@/shared/types/portfolio';
+import { getHotspotById, HOTSPOTS } from '@/shared/config/hotspots';
+import { TIME_OF_DAY } from '@/shared/constants';
 import { cn } from '@/shared/utils/cn';
+import { CameraToolbar } from './CameraToolbar';
 
 interface HudOverlayProps {
-  timeOfDay: TimeOfDay;
-  activeHotspot: HotspotId | null;
   locale: Locale;
-  onToggleTimeOfDay: () => void;
   onToggleLocale: () => void;
-  onSelectHotspot: (id: HotspotId) => void;
 }
 
-export function HudOverlay({
-  timeOfDay,
-  activeHotspot,
-  locale,
-  onToggleTimeOfDay,
-  onToggleLocale,
-  onSelectHotspot,
-}: HudOverlayProps) {
+export function HudOverlay({ locale, onToggleLocale }: HudOverlayProps) {
+  const timeOfDay = useSceneStore((state) => state.timeOfDay);
+  const activeHotspot = useSceneStore((state) => state.activeHotspot);
+  const toggleTimeOfDay = useSceneStore((state) => state.toggleTimeOfDay);
+  const selectHotspot = useSceneStore((state) => state.selectHotspot);
+
   const t = getTranslations(locale);
+  const isDay = timeOfDay === TIME_OF_DAY.DAY;
+  const currentHotspot = activeHotspot ? getHotspotById(activeHotspot) : null;
 
   return (
     <div className="pointer-events-none absolute inset-0 flex flex-col justify-between p-4 sm:px-8 sm:py-6">
@@ -49,19 +48,36 @@ export function HudOverlay({
 
           <button
             type="button"
-            className="inline-flex items-center gap-2.5 rounded-card border border-card-border bg-card px-4 py-2.5 text-xs font-medium text-ink shadow-soft"
-            onClick={onToggleTimeOfDay}
+            className="inline-flex items-center gap-2 rounded-card border border-card-border bg-card px-4 py-2.5 text-xs font-medium text-ink shadow-soft"
+            onClick={toggleTimeOfDay}
             aria-label={t.time.toggleLabel}
           >
-            <span className="text-base text-sun">{timeOfDay === 'day' ? '☀' : '☾'}</span>
-            <span>{timeOfDay === 'day' ? t.time.day : t.time.night}</span>
+            {isDay ? (
+              <Sun className="h-4 w-4 text-sun" />
+            ) : (
+              <Moon className="h-4 w-4 text-sun" />
+            )}
+            <span>{isDay ? t.time.day : t.time.night}</span>
           </button>
         </div>
       </header>
 
-      <footer className="flex justify-center">
+      <footer className="flex flex-col items-center gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div className="hidden w-44 sm:block">
+          {currentHotspot && (
+            <aside className="pointer-events-auto rounded-card border border-card-border bg-card px-4 py-3 shadow-soft backdrop-blur-sm">
+              <p className="m-0 font-display text-sm font-bold text-ink">
+                {currentHotspot.objectName}
+              </p>
+              <p className="mt-1 mb-0 text-[11px] leading-relaxed text-ink-muted">
+                {currentHotspot.shortDescription}
+              </p>
+            </aside>
+          )}
+        </div>
+
         <nav
-          className="pointer-events-auto flex flex-wrap items-center justify-center gap-2 rounded-card border border-card-border bg-card p-2 shadow-soft"
+          className="pointer-events-auto flex flex-wrap items-center justify-center gap-2 rounded-card border border-card-border bg-card p-2 shadow-soft backdrop-blur-sm"
           aria-label={t.nav.ariaLabel}
         >
           {HOTSPOTS.map((spot) => {
@@ -74,13 +90,17 @@ export function HudOverlay({
                   'rounded-xl px-4 py-2 text-xs font-medium transition-colors',
                   isActive ? 'bg-pill-active text-on-accent' : 'text-ink hover:bg-pill',
                 )}
-                onClick={() => onSelectHotspot(spot.id)}
+                onClick={() => selectHotspot(spot.id)}
               >
                 {t.nav[spot.id]}
               </button>
             );
           })}
         </nav>
+
+        <div className="flex justify-end sm:w-44">
+          <CameraToolbar locale={locale} />
+        </div>
       </footer>
     </div>
   );
