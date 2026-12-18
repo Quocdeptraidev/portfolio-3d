@@ -10,6 +10,17 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'react-vendor': ['react', 'react-dom', 'zustand'],
+          'three-core': ['three'],
+          'r3f-vendor': ['@react-three/fiber', '@react-three/drei'],
+        },
+      },
+    },
+  },
   server: {
     port: 5173,
     open: false,

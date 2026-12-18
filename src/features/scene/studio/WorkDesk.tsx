@@ -9,8 +9,15 @@ import { createMonitorScreenTexture } from '@/shared/utils/proceduralTextures';
 
 const FLOOR_Y = 0.17;
 
+function getScreenTargetEmissive(isDay: boolean, isMonitorFocused: boolean): number {
+  if (isMonitorFocused) return 1.5;
+  if (isDay) return 0.35;
+  return 1.15;
+}
+
 export function WorkDesk() {
   const timeOfDay = useSceneStore((state) => state.timeOfDay);
+  const activeHotspot = useSceneStore((state) => state.activeHotspot);
 
   const screenTexture = useMemo(() => createMonitorScreenTexture(), []);
   const screenMaterial = useMemo(
@@ -47,9 +54,10 @@ export function WorkDesk() {
   useFrame((_, rawDelta) => {
     const delta = Math.min(rawDelta, 0.1);
     const isDay = timeOfDay === TIME_OF_DAY.DAY;
+    const isMonitorFocused = activeHotspot === HOTSPOT_IDS.PROJECTS;
     screenMaterial.emissiveIntensity = damp(
       screenMaterial.emissiveIntensity,
-      isDay ? 0.35 : 1.15,
+      getScreenTargetEmissive(isDay, isMonitorFocused),
       3.5,
       delta,
     );

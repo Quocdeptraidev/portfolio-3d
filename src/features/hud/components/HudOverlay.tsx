@@ -3,10 +3,13 @@ import { InspectorPanel } from '@/features/portfolio';
 import { useCameraController, useSceneStore } from '@/features/scene';
 import { getTranslations, type Locale } from '@/i18n';
 import { HOTSPOTS } from '@/shared/config/hotspots';
-import { TIME_OF_DAY } from '@/shared/constants';
+import { HOTSPOT_IDS, TIME_OF_DAY } from '@/shared/constants';
+import type { HotspotId } from '@/shared/types/common';
 import { cn } from '@/shared/utils/cn';
 import { CameraToolbar } from './CameraToolbar';
 import { WelcomeModal } from './WelcomeModal';
+
+const CENTERED_HOTSPOTS = new Set<HotspotId>([HOTSPOT_IDS.PROJECTS, HOTSPOT_IDS.SKILLS]);
 
 interface HudOverlayProps {
   locale: Locale;
@@ -25,14 +28,9 @@ export function HudOverlay({ locale, onToggleLocale }: HudOverlayProps) {
     <div className="pointer-events-none absolute inset-0 flex flex-col justify-between gap-3 p-4 sm:px-8 sm:py-6">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <div className="flex items-baseline gap-3">
-            <h1 className="m-0 font-display text-2xl font-extrabold leading-none tracking-tight text-ink sm:text-3xl">
-              {t.brand.name}
-            </h1>
-            <span className="text-[10px] font-semibold tracking-[2.5px] text-pine uppercase">
-              {t.brand.tag}
-            </span>
-          </div>
+          <h1 className="m-0 font-display text-2xl leading-none font-extrabold tracking-tight text-ink sm:text-3xl">
+            {t.brand.name}
+          </h1>
           <p className="m-0 text-xs text-ink-muted">{t.brand.subtitle}</p>
         </div>
 
@@ -59,7 +57,14 @@ export function HudOverlay({ locale, onToggleLocale }: HudOverlayProps) {
         </div>
       </header>
 
-      <div className="flex flex-1 items-center justify-center sm:justify-end">
+      <div
+        className={cn(
+          'flex flex-1 items-center justify-center',
+          activeHotspot && CENTERED_HOTSPOTS.has(activeHotspot)
+            ? 'sm:justify-center'
+            : 'sm:justify-end',
+        )}
+      >
         <InspectorPanel locale={locale} />
       </div>
 

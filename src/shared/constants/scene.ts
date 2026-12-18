@@ -1,4 +1,4 @@
-import type { CameraPreset } from '@/shared/types/portfolio';
+import type { CameraPreset } from '@/shared/types/common';
 
 export const DEFAULT_CAMERA_PRESET: CameraPreset = {
   position: [12, 10, 12],
@@ -7,6 +7,7 @@ export const DEFAULT_CAMERA_PRESET: CameraPreset = {
 
 export const CAMERA_LIMITS = {
   minDistance: 6,
+  monitorMinDistance: 1.5,
   maxDistance: 22,
   minPolarAngle: Math.PI / 6,
   maxPolarAngle: Math.PI / 2.25,

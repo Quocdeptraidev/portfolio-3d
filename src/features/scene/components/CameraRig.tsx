@@ -6,11 +6,17 @@ import { useSceneKeyboardControls } from '@/features/scene/hooks';
 import { useSceneStore } from '@/features/scene/store/useSceneStore';
 import { CAMERA_COMMANDS } from '@/shared/config/controls';
 import { getHotspotById } from '@/shared/config/hotspots';
+import { HOTSPOT_IDS } from '@/shared/constants';
 import { CAMERA_LIMITS, DEFAULT_CAMERA_PRESET } from '@/shared/constants/scene';
-import type { CameraPreset, HotspotId } from '@/shared/types/portfolio';
+import type { CameraPreset, HotspotId } from '@/shared/types/common';
 
 const Y_AXIS = new THREE.Vector3(0, 1, 0);
 const tempOffset = new THREE.Vector3();
+const CLOSEUP_HOTSPOTS = new Set<HotspotId>([
+  HOTSPOT_IDS.PROJECTS,
+  HOTSPOT_IDS.SKILLS,
+  HOTSPOT_IDS.EXPERIENCE,
+]);
 
 function resolveCameraPreset(activeHotspot: HotspotId | null): CameraPreset {
   if (!activeHotspot) return DEFAULT_CAMERA_PRESET;
@@ -88,6 +94,11 @@ export function CameraRig() {
     }
   });
 
+  const isCloseupFocus = activeHotspot !== null && CLOSEUP_HOTSPOTS.has(activeHotspot);
+  const activeMinDistance = isCloseupFocus
+    ? CAMERA_LIMITS.monitorMinDistance
+    : CAMERA_LIMITS.minDistance;
+
   return (
     <OrbitControls
       ref={controlsRef}
@@ -96,7 +107,7 @@ export function CameraRig() {
       enableDamping
       dampingFactor={0.07}
       enablePan={false}
-      minDistance={CAMERA_LIMITS.minDistance}
+      minDistance={activeMinDistance}
       maxDistance={CAMERA_LIMITS.maxDistance}
       minPolarAngle={CAMERA_LIMITS.minPolarAngle}
       maxPolarAngle={CAMERA_LIMITS.maxPolarAngle}

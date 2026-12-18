@@ -1,4 +1,4 @@
-import type { HotspotId, TimeOfDay } from '@/shared/types/portfolio';
+import type { HotspotId, TimeOfDay } from '@/shared/types/common';
 
 export interface SceneState {
   timeOfDay: TimeOfDay;

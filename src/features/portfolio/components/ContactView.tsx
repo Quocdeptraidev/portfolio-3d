@@ -1,43 +1,19 @@
 import { Check, Copy, ExternalLink, Github, Linkedin, Mail } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
 import { getTranslations, type Locale } from '@/i18n';
-import { buildEmailAddress, buildMailtoHref, EXTERNAL_LINK_PROPS } from '@/shared/constants';
-import { PROFILE_DATA } from '@/shared/data/profile';
+import { EXTERNAL_LINK_PROPS } from '@/shared/constants';
+import { PROFILE_DATA } from '../data';
+import { useCopyEmail } from '../hooks';
 
 interface ContactViewProps {
   locale: Locale;
 }
 
-const COPY_FEEDBACK_MS = 2000;
-
 export function ContactView({ locale }: ContactViewProps) {
-  const [hasCopied, setHasCopied] = useState(false);
-  const timerRef = useRef<number | null>(null);
   const t = getTranslations(locale);
-  const contactEmail = buildEmailAddress(PROFILE_DATA.emailUser, PROFILE_DATA.emailDomain);
-  const mailtoHref = buildMailtoHref(PROFILE_DATA.emailUser, PROFILE_DATA.emailDomain);
-
-  useEffect(() => {
-    return () => {
-      if (timerRef.current !== null) {
-        window.clearTimeout(timerRef.current);
-      }
-    };
-  }, []);
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(contactEmail);
-      setHasCopied(true);
-      if (timerRef.current !== null) {
-        window.clearTimeout(timerRef.current);
-      }
-      timerRef.current = window.setTimeout(() => setHasCopied(false), COPY_FEEDBACK_MS);
-    } catch {
-      // Fallback: mở mailto nếu trình duyệt chặn quyền clipboard
-      window.location.href = mailtoHref;
-    }
-  };
+  const { contactEmail, mailtoHref, hasCopied, handleCopyEmail } = useCopyEmail(
+    PROFILE_DATA.emailUser,
+    PROFILE_DATA.emailDomain,
+  );
 
   return (
     <div className="flex flex-col gap-3.5">

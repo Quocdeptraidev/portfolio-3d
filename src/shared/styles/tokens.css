@@ -10,17 +10,38 @@
   --surface-pill: #f4ecda;
   --surface-pill-active: #657b56;
 
-  --text-primary: #4f5b45;
-  --text-secondary: #849078;
+  --text-primary: #3f4b37;
+  --text-secondary: #5c6852;
   --text-on-accent: #fbf6e9;
 
-  --accent-pine: #657b56;
-  --accent-sun: #c99a55;
-  --accent-terracotta: #d78a60;
+  --accent-pine: #4f6642;
+  --accent-sun: #9c6d27;
+  --accent-terracotta: #a95a33;
 
   --shadow-soft: 0 6px 24px rgba(83, 96, 70, 0.08);
   --radius-card: 18px;
   --radius-pill: 999px;
+
+  /* Monitor Hardware Frame (matching 3D WorkDesk monitor) */
+  --monitor-bezel: #2a333b;
+  --monitor-bezel-border: #3d4852;
+  --monitor-stand: #3c464f;
+  --monitor-topbar: #222a31;
+  --monitor-topbar-text: #d7e0e8;
+  --monitor-dot-close: #e06c65;
+  --monitor-dot-min: #e5b567;
+  --monitor-dot-max: #87b37a;
+
+  /* Cork Pinboard & Bookshelf Frame (matching 3D BookshelfWall) */
+  --pinboard-frame: #755336;
+  --pinboard-frame-border: #8f6848;
+  --pinboard-surface: #e8d8bc;
+  --pinboard-header: #5e4129;
+  --pinboard-header-text: #fbf6e9;
+
+  /* Hydrangea Garden Accents (matching 3D GardenPatch) */
+  --accent-hydrangea: #6f9bc4;
+  --accent-lavender: #9c82c7;
 }
 
 [data-theme='night'] {
@@ -32,7 +53,7 @@
   --surface-pill-active: #c99a55;
 
   --text-primary: #f4ecda;
-  --text-secondary: #a8b5c2;
+  --text-secondary: #b6c4d1;
   --text-on-accent: #1d2630;
 
   --accent-pine: #8ca87a;
@@ -40,6 +61,15 @@
   --accent-terracotta: #e69d73;
 
   --shadow-soft: 0 10px 30px rgba(9, 14, 20, 0.42);
+
+  --pinboard-frame: #3e2f23;
+  --pinboard-frame-border: #584333;
+  --pinboard-surface: #262e38;
+  --pinboard-header: #2d2219;
+  --pinboard-header-text: #f4ecda;
+
+  --accent-hydrangea: #8eb6d9;
+  --accent-lavender: #b49fd6;
 }
 
 /* Ánh xạ sang Tailwind v4 utility classes (vd: bg-card, text-ink, font-display, rounded-card) */
@@ -63,4 +93,22 @@
 
   --radius-card: var(--radius-card);
   --shadow-soft: var(--shadow-soft);
+
+  --color-monitor-bezel: var(--monitor-bezel);
+  --color-monitor-border: var(--monitor-bezel-border);
+  --color-monitor-stand: var(--monitor-stand);
+  --color-monitor-topbar: var(--monitor-topbar);
+  --color-monitor-topbar-text: var(--monitor-topbar-text);
+  --color-monitor-dot-close: var(--monitor-dot-close);
+  --color-monitor-dot-min: var(--monitor-dot-min);
+  --color-monitor-dot-max: var(--monitor-dot-max);
+
+  --color-pinboard-frame: var(--pinboard-frame);
+  --color-pinboard-border: var(--pinboard-frame-border);
+  --color-pinboard-surface: var(--pinboard-surface);
+  --color-pinboard-header: var(--pinboard-header);
+  --color-pinboard-header-text: var(--pinboard-header-text);
+
+  --color-hydrangea: var(--accent-hydrangea);
+  --color-lavender: var(--accent-lavender);
 }
