@@ -1,7 +1,7 @@
 import en from '@/locales/en.json';
 import vi from '@/locales/vi.json';
 import { LOCALES } from '@/shared/constants';
-import type { Locale } from '@/shared/types/portfolio';
+import type { Locale } from '@/shared/types/common';
 
 export type { Locale };
 export type TranslationSchema = typeof vi;

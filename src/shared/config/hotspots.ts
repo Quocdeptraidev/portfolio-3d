@@ -1,5 +1,5 @@
 import { HOTSPOT_IDS, LOCALES } from '@/shared/constants';
-import type { HotspotConfig, HotspotId } from '@/shared/types/portfolio';
+import type { HotspotConfig, HotspotId } from '@/shared/types/common';
 
 export const HOTSPOTS: HotspotConfig[] = [
   {
@@ -24,7 +24,7 @@ export const HOTSPOTS: HotspotConfig[] = [
       [LOCALES.VI]: 'Nơi các dự án cá nhân trên GitHub và sản phẩm công ty thành hình.',
       [LOCALES.EN]: 'Where personal GitHub apps and production platforms are built.',
     },
-    camera: { position: [2.8, 3.6, 3.2], target: [-1.15, 1.0, -1.5] },
+    camera: { position: [-1.28, 1.46, -0.05], target: [-1.28, 1.35, -1.74] },
   },
   {
     id: HOTSPOT_IDS.SKILLS,
@@ -36,19 +36,19 @@ export const HOTSPOTS: HotspotConfig[] = [
       [LOCALES.VI]: 'Công nghệ, kiến trúc Frontend và công cụ sử dụng hằng ngày.',
       [LOCALES.EN]: 'Core technologies, architecture stack, and daily engineering tools.',
     },
-    camera: { position: [3.2, 3.8, 3.6], target: [-2.05, 1.25, 0.55] },
+    camera: { position: [-0.25, 1.72, 0.55], target: [-2.3, 1.62, 0.55] },
   },
   {
     id: HOTSPOT_IDS.EXPERIENCE,
     objectName: {
-      [LOCALES.VI]: 'Hiên vườn cẩm tú cầu',
-      [LOCALES.EN]: 'Hydrangea Garden',
+      [LOCALES.VI]: 'Hành trình của Quốc',
+      [LOCALES.EN]: "Quoc's Journey",
     },
     shortDescription: {
-      [LOCALES.VI]: 'Các cột mốc công việc và hành trình phát triển sản phẩm.',
-      [LOCALES.EN]: 'Career milestones and product engineering journey.',
+      [LOCALES.VI]: 'Các cột mốc thực tập, làm việc và hành trình phát triển.',
+      [LOCALES.EN]: 'Internship milestones, roles, and career progression.',
     },
-    camera: { position: [7.4, 4.2, 7.2], target: [3.1, 0.55, 2.3] },
+    camera: { position: [1.55, 1.52, 2.35], target: [0.82, 0.92, -0.15] },
   },
   {
     id: HOTSPOT_IDS.CONTACT,

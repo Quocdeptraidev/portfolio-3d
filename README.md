@@ -37,17 +37,16 @@ A lightweight, interactive 3D portfolio template inspired by cozy Da Lat wooden 
     ├── assets/               # Imported static assets
     ├── features/
     │   ├── hud/              # Floating HUD overlay (header, controls, navigation)
-    │   ├── portfolio/        # Portfolio detail panels (About, Projects, Skills...)
+    │   ├── portfolio/        # Portfolio domain (components, constants, data, hooks, types, utils)
     │   └── scene/            # 3D Canvas, environment, studio objects, store
     ├── locales/              # i18n JSON dictionaries (vi.json, en.json)
     ├── shared/
-    │   ├── components/       # Reusable UI components
+    │   ├── components/       # Reusable UI primitives
     │   ├── config/           # Hotspot & camera configurations
-    │   ├── constants/        # Shared constants
-    │   ├── data/             # Personal profile, projects, skills, experience
-    │   ├── hooks/            # Custom React hooks
+    │   ├── constants/        # Cross-feature shared constants
+    │   ├── hooks/            # Cross-feature React hooks
     │   ├── styles/           # Design tokens (tokens.css)
-    │   ├── types/            # Shared TypeScript interfaces
+    │   ├── types/            # Shared TypeScript interfaces (common.ts)
     │   └── utils/            # Utilities (cn, math, procedural textures)
     ├── i18n.ts               # Translation helper
     ├── index.css             # Tailwind CSS v4 entry
@@ -83,7 +82,7 @@ npm run dev
 
 You do **not** need to modify the 3D rendering core to personalize your portfolio:
 
-1. **Profile, Projects & Skills:** Edit files inside `src/shared/data/` (`profile.ts`, `projects.ts`, `skills.ts`).
+1. **Profile, Projects & Skills:** Edit files inside `src/features/portfolio/data/` (`profile.ts`, `projects.ts`, `skills.ts`) and external links in `src/features/portfolio/constants/links.ts`.
 2. **Translations (VI / EN):** Update `src/locales/vi.json` and `src/locales/en.json`.
 3. **Interactive Camera Spots:** Adjust labels and camera focus presets in `src/shared/config/hotspots.ts`.
 4. **Colors & Fonts:** Customize Day/Night theme variables in `src/shared/styles/tokens.css`.

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import type { TimeOfDay } from '@/shared/types/portfolio';
+import type { TimeOfDay } from '@/shared/types/common';
 
 export function useThemeEffect(timeOfDay: TimeOfDay) {
   useEffect(() => {

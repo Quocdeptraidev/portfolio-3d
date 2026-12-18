@@ -12,17 +12,16 @@ src/
 ├── assets/                   # Imported static assets (images, svgs...)
 ├── features/                 # Self-contained domain features
 │   ├── hud/                  # Floating UI overlay (Header, Toolbar, BottomNav, Modals)
-│   ├── portfolio/            # Detailed portfolio panels (About, Projects, Skills...)
+│   ├── portfolio/            # Portfolio domain (components, constants, data, hooks, types, utils)
 │   └── scene/                # 3D world (Canvas, components, environment, studio, hooks, store)
 ├── locales/                  # i18n JSON dictionaries (vi.json, en.json)
 ├── shared/                   # Reusable cross-feature resources
 │   ├── components/           # Shared UI primitives (Button, Card, Badge...)
 │   ├── config/               # Static configs (controls.ts, hotspots.ts)
-│   ├── constants/            # Normalized constants (app.ts, dom.ts, scene.ts)
-│   ├── data/                 # Personal portfolio data (profile.ts, projects.ts, skills.ts)
+│   ├── constants/            # Normalized cross-feature constants (app.ts, dom.ts, links.ts, scene.ts)
 │   ├── hooks/                # Shared React hooks (useThemeEffect.ts)
 │   ├── styles/               # CSS design tokens (tokens.css)
-│   ├── types/                # Shared TypeScript interfaces/types
+│   ├── types/                # Shared TypeScript interfaces/types (common.ts)
 │   └── utils/                # Pure utilities (cn.ts, math.ts, proceduralTextures.ts)
 ├── i18n.ts                   # Translation helper
 ├── index.css                 # Tailwind CSS v4 entry point
@@ -60,4 +59,4 @@ import { useCameraController } from '@/features/scene';
   - Extract keyboard listeners, controllers, and state derivations into **custom hooks** (`hooks/`) or **pure functions** (`utils/`).
   - Keep components focused on binding state and rendering JSX / 3D meshes.
 - **Keep files focused:** When a component grows beyond ~200 lines or handles multiple distinct visual sections, split it into cohesive sub-components within the same feature folder.
-- **Keep data separate from 3D code:** Store all personal content (profile, projects, skills, experience) under `src/shared/data/` so anyone forking the template can customize it without editing Three.js components.
+- **Keep data separate from 3D code:** Store all personal content (profile, projects, skills, experience) under `src/features/portfolio/data/` (with external links in `src/features/portfolio/constants/links.ts`) so anyone forking the template can customize it without editing Three.js components.

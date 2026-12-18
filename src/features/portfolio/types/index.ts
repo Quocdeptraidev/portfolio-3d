@@ -1,18 +1,13 @@
+import type { HttpsUrl } from '@/shared/constants';
+import type { LocalizedText } from '@/shared/types/common';
 import type {
+  CAPABILITY_IDS,
   DEMO_TYPE,
-  HOTSPOT_IDS,
-  LOCALES,
+  PIN_ACCENT,
   PROJECT_FILTER,
   PROJECT_SOURCE,
-  TIME_OF_DAY,
-} from '@/shared/constants/app';
-import type { HttpsUrl } from '@/shared/constants/links';
-
-export type TimeOfDay = (typeof TIME_OF_DAY)[keyof typeof TIME_OF_DAY];
-
-export type Locale = (typeof LOCALES)[keyof typeof LOCALES];
-
-export type HotspotId = (typeof HOTSPOT_IDS)[keyof typeof HOTSPOT_IDS];
+  TECH_ICON_IDS,
+} from '../constants';
 
 export type ProjectSource = (typeof PROJECT_SOURCE)[keyof typeof PROJECT_SOURCE];
 
@@ -20,20 +15,17 @@ export type ProjectFilter = (typeof PROJECT_FILTER)[keyof typeof PROJECT_FILTER]
 
 export type DemoType = (typeof DEMO_TYPE)[keyof typeof DEMO_TYPE];
 
-export type LocalizedText = Record<Locale, string>;
+export type PinAccent = (typeof PIN_ACCENT)[keyof typeof PIN_ACCENT];
 
-export type Vec3 = [number, number, number];
+export type TechIconId = (typeof TECH_ICON_IDS)[keyof typeof TECH_ICON_IDS];
 
-export interface CameraPreset {
-  position: Vec3;
-  target: Vec3;
-}
+export type CapabilityId = (typeof CAPABILITY_IDS)[keyof typeof CAPABILITY_IDS];
 
-export interface HotspotConfig {
-  id: HotspotId;
-  objectName: LocalizedText;
-  shortDescription: LocalizedText;
-  camera: CameraPreset;
+export interface ProfileCapability {
+  id: CapabilityId;
+  label: LocalizedText;
+  stack: string;
+  detail: LocalizedText;
 }
 
 export interface ProfileHighlight {
@@ -47,6 +39,7 @@ export interface ProfileData {
   role: LocalizedText;
   location: LocalizedText;
   summary: LocalizedText;
+  capabilities: ProfileCapability[];
   highlights: ProfileHighlight[];
   emailUser: string;
   emailDomain: string;
@@ -79,14 +72,23 @@ export interface CertificationItem {
   credentialUrl: HttpsUrl;
 }
 
+export interface SkillItem {
+  name: string;
+  detail?: string;
+  icon: TechIconId;
+}
+
 export interface SkillGroup {
+  id: string;
   category: LocalizedText;
-  items: string[];
+  pinAccent: PinAccent;
+  items: SkillItem[];
 }
 
 export interface ExperienceItem {
-  period: string;
+  id: string;
+  period: LocalizedText;
   role: LocalizedText;
   organization: string;
-  highlight: LocalizedText;
+  imageUrl?: string;
 }

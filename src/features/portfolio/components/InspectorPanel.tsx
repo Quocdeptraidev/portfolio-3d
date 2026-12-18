@@ -1,27 +1,14 @@
 import { X } from 'lucide-react';
-import type { ComponentType } from 'react';
+import { Suspense } from 'react';
 import { useCameraController, useSceneStore } from '@/features/scene';
 import { getTranslations, type Locale } from '@/i18n';
 import { getHotspotById } from '@/shared/config/hotspots';
 import { HOTSPOT_IDS } from '@/shared/constants';
-import type { HotspotId } from '@/shared/types/portfolio';
-import { AboutView } from './AboutView';
-import { ContactView } from './ContactView';
-import { ExperienceView } from './ExperienceView';
-import { ProjectsView } from './ProjectsView';
-import { SkillsView } from './SkillsView';
+import { AvatarTimelineView, SIDE_PANEL_VIEW_MAP, STANDALONE_VIEW_MAP } from '../views';
 
 interface InspectorPanelProps {
   locale: Locale;
 }
-
-const PANEL_VIEW_MAP: Record<HotspotId, ComponentType<{ locale: Locale }>> = {
-  [HOTSPOT_IDS.ABOUT]: AboutView,
-  [HOTSPOT_IDS.PROJECTS]: ProjectsView,
-  [HOTSPOT_IDS.SKILLS]: SkillsView,
-  [HOTSPOT_IDS.EXPERIENCE]: ExperienceView,
-  [HOTSPOT_IDS.CONTACT]: ContactView,
-};
 
 export function InspectorPanel({ locale }: InspectorPanelProps) {
   const activeHotspot = useSceneStore((state) => state.activeHotspot);
@@ -30,10 +17,31 @@ export function InspectorPanel({ locale }: InspectorPanelProps) {
 
   if (!activeHotspot) return null;
 
-  const hotspot = getHotspotById(activeHotspot);
-  if (!hotspot) return null;
+  const StandaloneView = STANDALONE_VIEW_MAP[activeHotspot];
+  if (StandaloneView) {
+    return (
+      <Suspense fallback={null}>
+        <StandaloneView locale={locale} onClose={clearHotspot} />
+      </Suspense>
+    );
+  }
 
-  const ActiveView = PANEL_VIEW_MAP[activeHotspot];
+  if (activeHotspot === HOTSPOT_IDS.EXPERIENCE) {
+    const experienceHotspot = getHotspotById(HOTSPOT_IDS.EXPERIENCE);
+    return (
+      <Suspense fallback={null}>
+        <AvatarTimelineView
+          locale={locale}
+          title={experienceHotspot ? experienceHotspot.objectName[locale] : t.nav.experience}
+          onClose={clearHotspot}
+        />
+      </Suspense>
+    );
+  }
+
+  const hotspot = getHotspotById(activeHotspot);
+  const ActiveView = SIDE_PANEL_VIEW_MAP[activeHotspot];
+  if (!hotspot || !ActiveView) return null;
 
   return (
     <aside
@@ -57,10 +65,13 @@ export function InspectorPanel({ locale }: InspectorPanelProps) {
       </div>
 
       <div
+        data-panel-scroll="true"
         className="overflow-y-auto overscroll-contain px-5 py-4 will-change-scroll"
         onWheel={(event) => event.stopPropagation()}
       >
-        <ActiveView locale={locale} />
+        <Suspense fallback={null}>
+          <ActiveView locale={locale} />
+        </Suspense>
       </div>
     </aside>
   );

@@ -2,7 +2,7 @@ import { type ThreeEvent, useFrame } from '@react-three/fiber';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import type * as THREE from 'three';
 import { useSceneStore } from '@/features/scene/store/useSceneStore';
-import type { HotspotId, Vec3 } from '@/shared/types/portfolio';
+import type { HotspotId, Vec3 } from '@/shared/types/common';
 import { damp } from '@/shared/utils/math';
 
 interface InteractiveMeshProps {

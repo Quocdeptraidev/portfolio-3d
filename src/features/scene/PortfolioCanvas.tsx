@@ -17,7 +17,7 @@ export function PortfolioCanvas({ locale }: PortfolioCanvasProps) {
   const t = getTranslations(locale);
 
   return (
-    <div className="absolute inset-0" aria-label={t.scene.ariaLabel}>
+    <div className="absolute inset-0" role="region" aria-label={t.scene.ariaLabel}>
       <Canvas
         shadows
         dpr={[1, 2]}

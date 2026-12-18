@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { CAMERA_COMMANDS, type CameraCommandType } from '@/shared/config/controls';
 import { TIME_OF_DAY } from '@/shared/constants';
-import type { HotspotId, TimeOfDay } from '@/shared/types/portfolio';
+import type { HotspotId, TimeOfDay } from '@/shared/types/common';
 
 export interface CameraCommand {
   type: CameraCommandType;

@@ -1,5 +1,7 @@
-import { InteractiveMesh } from '@/features/scene/components';
-import { HOTSPOT_IDS } from '@/shared/constants';
+import { type ThreeEvent, useFrame } from '@react-three/fiber';
+import { useEffect, useRef, useState } from 'react';
+import type * as THREE from 'three';
+import { damp } from '@/shared/utils/math';
 
 const HYDRANGEA_BLOOMS: Array<{ pos: [number, number, number]; color: string; r: number }> = [
   { pos: [-0.45, 0.34, -0.12], color: '#8eb6d9', r: 0.16 },
@@ -9,13 +11,102 @@ const HYDRANGEA_BLOOMS: Array<{ pos: [number, number, number]; color: string; r:
   { pos: [0.52, 0.31, -0.12], color: '#86acd1', r: 0.13 },
 ];
 
+const WATER_DROPLET_OFFSETS: Array<[number, number, number]> = [
+  [-0.42, 0.42, 0.08],
+  [-0.36, 0.36, 0.14],
+  [-0.3, 0.4, 0.04],
+  [-0.24, 0.34, 0.1],
+];
+
+const WATERING_DURATION_SECONDS = 1.9;
+const CAN_REST_POS: [number, number, number] = [-0.95, 0.15, 0.28];
+const CAN_POUR_POS: [number, number, number] = [-0.62, 0.62, 0.12];
+
+function getBloomTargetScale(isWatering: boolean, isHovered: boolean, pulse: number): number {
+  if (isWatering) return 1.14 + pulse;
+  if (isHovered) return 1.05;
+  return 1;
+}
+
 export function GardenPatch() {
+  const [isHovered, setIsHovered] = useState(false);
+  const wateringRemainingRef = useRef(0);
+  const elapsedRef = useRef(0);
+
+  const wateringCanRef = useRef<THREE.Group>(null);
+  const dropletsRef = useRef<THREE.Group>(null);
+  const bloomGroupRef = useRef<THREE.Group>(null);
+
+  useEffect(() => {
+    if (!isHovered) return;
+    document.body.style.cursor = 'pointer';
+    return () => {
+      document.body.style.cursor = 'auto';
+    };
+  }, [isHovered]);
+
+  useFrame((_, rawDelta) => {
+    const delta = Math.min(rawDelta, 0.1);
+    elapsedRef.current += delta;
+
+    const isWatering = wateringRemainingRef.current > 0;
+    if (isWatering) {
+      wateringRemainingRef.current = Math.max(0, wateringRemainingRef.current - delta);
+    }
+
+    const can = wateringCanRef.current;
+    if (can) {
+      const targetPos = isWatering ? CAN_POUR_POS : CAN_REST_POS;
+      const targetRotZ = isWatering ? -0.52 : 0;
+      const targetRotY = isWatering ? 0.15 : 0.5;
+
+      can.position.x = damp(can.position.x, targetPos[0], 6.5, delta);
+      can.position.y = damp(can.position.y, targetPos[1], 6.5, delta);
+      can.position.z = damp(can.position.z, targetPos[2], 6.5, delta);
+      can.rotation.z = damp(can.rotation.z, targetRotZ, 7, delta);
+      can.rotation.y = damp(can.rotation.y, targetRotY, 7, delta);
+    }
+
+    const droplets = dropletsRef.current;
+    if (droplets) {
+      droplets.visible = isWatering;
+    }
+    if (droplets && isWatering) {
+      const fallCycle = (elapsedRef.current * 4.2) % 1;
+      droplets.position.y = -fallCycle * 0.28;
+    }
+
+    const blooms = bloomGroupRef.current;
+    if (blooms) {
+      const pulse = isWatering ? Math.sin(elapsedRef.current * 10) * 0.04 : 0;
+      const targetScale = getBloomTargetScale(isWatering, isHovered, pulse);
+      const nextScale = damp(blooms.scale.y, targetScale, 8, delta);
+      blooms.scale.set(nextScale, nextScale, nextScale);
+    }
+  });
+
+  const handleWaterGarden = (event: ThreeEvent<MouseEvent>) => {
+    event.stopPropagation();
+    wateringRemainingRef.current = WATERING_DURATION_SECONDS;
+  };
+
+  const handlePointerOver = (event: ThreeEvent<PointerEvent>) => {
+    event.stopPropagation();
+    setIsHovered(true);
+  };
+
+  const handlePointerOut = (event: ThreeEvent<PointerEvent>) => {
+    event.stopPropagation();
+    setIsHovered(false);
+  };
+
   return (
-    <InteractiveMesh
-      hotspotId={HOTSPOT_IDS.EXPERIENCE}
+    <group
       position={[3.15, 0.01, 2.35]}
       rotation={[0, -0.28, 0]}
-      ringRadius={1.2}
+      onClick={handleWaterGarden}
+      onPointerOver={handlePointerOver}
+      onPointerOut={handlePointerOut}
     >
       {/* Khung luống gỗ trồng hoa & rau Đà Lạt */}
       <mesh position={[0, 0.12, 0]} castShadow receiveShadow>
@@ -28,22 +119,39 @@ export function GardenPatch() {
         <meshStandardMaterial color="#5c4635" roughness={0.98} />
       </mesh>
 
-      {/* Cụm lá xanh & hoa cẩm tú cầu Đà Lạt */}
-      {HYDRANGEA_BLOOMS.map((bloom, idx) => (
-        <group key={idx}>
-          <mesh position={[bloom.pos[0], 0.26, bloom.pos[2]]} castShadow>
-            <dodecahedronGeometry args={[bloom.r * 1.15, 0]} />
-            <meshStandardMaterial color="#587a4e" roughness={0.92} />
-          </mesh>
-          <mesh position={bloom.pos} castShadow>
-            <dodecahedronGeometry args={[bloom.r, 1]} />
-            <meshStandardMaterial color={bloom.color} roughness={0.82} />
-          </mesh>
-        </group>
-      ))}
+      {/* Cụm lá xanh & hoa cẩm tú cầu Đà Lạt (nở nhẹ khi được tưới nước) */}
+      <group ref={bloomGroupRef}>
+        {HYDRANGEA_BLOOMS.map((bloom, idx) => (
+          <group key={idx}>
+            <mesh position={[bloom.pos[0], 0.26, bloom.pos[2]]} castShadow>
+              <dodecahedronGeometry args={[bloom.r * 1.15, 0]} />
+              <meshStandardMaterial color="#587a4e" roughness={0.92} />
+            </mesh>
+            <mesh position={bloom.pos} castShadow>
+              <dodecahedronGeometry args={[bloom.r, 1]} />
+              <meshStandardMaterial color={bloom.color} roughness={0.82} />
+            </mesh>
+          </group>
+        ))}
+      </group>
 
-      {/* Bình tưới cây màu vàng mật */}
-      <group position={[-0.95, 0.15, 0.28]} rotation={[0, 0.5, 0]}>
+      {/* Những giọt nước rơi xuống luống hoa khi đang tưới */}
+      <group ref={dropletsRef} visible={false}>
+        {WATER_DROPLET_OFFSETS.map((pos, idx) => (
+          <mesh key={idx} position={pos}>
+            <sphereGeometry args={[0.022, 6, 6]} />
+            <meshStandardMaterial
+              color="#bfe6ff"
+              emissive="#8eb6d9"
+              emissiveIntensity={0.35}
+              roughness={0.2}
+            />
+          </mesh>
+        ))}
+      </group>
+
+      {/* Bình tưới cây màu vàng mật (tự nghiêng tưới hoa khi click) */}
+      <group ref={wateringCanRef} position={CAN_REST_POS} rotation={[0, 0.5, 0]}>
         <mesh castShadow>
           <cylinderGeometry args={[0.11, 0.13, 0.24, 12]} />
           <meshStandardMaterial color="#c99a55" roughness={0.55} metalness={0.18} />
@@ -54,7 +162,7 @@ export function GardenPatch() {
         </mesh>
       </group>
 
-      {/* Biển gỗ chỉ đường / Cột mốc hành trình */}
+      {/* Biển gỗ chỉ đường trang trí góc vườn */}
       <group position={[0.92, 0, -0.32]}>
         <mesh position={[0, 0.52, 0]} castShadow>
           <cylinderGeometry args={[0.045, 0.055, 1.04, 8]} />
@@ -69,6 +177,6 @@ export function GardenPatch() {
           <meshStandardMaterial color="#c9a277" roughness={0.84} />
         </mesh>
       </group>
-    </InteractiveMesh>
+    </group>
   );
 }

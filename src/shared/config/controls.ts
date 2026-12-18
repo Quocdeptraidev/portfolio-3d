@@ -1,5 +1,5 @@
 import { HOTSPOT_IDS, INTERACTIVE_TAGS, TYPING_TAGS } from '@/shared/constants';
-import type { HotspotId } from '@/shared/types/portfolio';
+import type { HotspotId } from '@/shared/types/common';
 
 export const CAMERA_COMMANDS = {
   ROTATE_LEFT: 'rotate-left',

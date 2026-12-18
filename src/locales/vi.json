@@ -1,7 +1,6 @@
 {
   "brand": {
-    "name": "Viet Quoc",
-    "tag": "PORTFOLIO · ĐÀ LẠT",
+    "name": "Nguyen Viet Quoc",
     "subtitle": "Frontend Engineer · Một góc nhỏ, vài dòng code và những sản phẩm chỉn chu."
   },
   "time": {
@@ -53,7 +52,19 @@
     "copyEmail": "Sao chép Email",
     "copied": "Đã sao chép!",
     "sendEmail": "Gửi Email ngay",
-    "contactIntro": "Luôn cởi mở trao đổi về cơ hội Frontend Engineer, sản phẩm web quy mô lớn hoặc cộng tác dự án thú vị."
+    "contactIntro": "Luôn cởi mở trao đổi về cơ hội Frontend Engineer, sản phẩm web quy mô lớn hoặc cộng tác dự án thú vị.",
+    "monitorTitle": "vietquoc@dalat-studio · projects",
+    "monitorExit": "Rời bàn làm việc",
+    "monitorHighlights": "Đóng góp nổi bật",
+    "monitorTechStack": "Công nghệ sử dụng",
+    "monitorLinks": "Liên kết & Tài liệu",
+    "monitorProjectCount": "dự án",
+    "monitorHint": "Chọn dự án bên trái để xem chi tiết · Esc để quay lại góc nhìn Đà Lạt",
+    "pinboardTitle": "Kệ sách & Bảng ghim",
+    "pinboardExit": "Rời kệ sách",
+    "pinboardHint": "Bấm vào thẻ chứng nhận để xác thực trực tiếp · Esc để quay lại góc nhìn Đà Lạt",
+    "journeyExit": "Đóng hành trình",
+    "journeyZoomPhoto": "Xem ảnh lớn"
   },
   "scene": {
     "ariaLabel": "Khu vực hiển thị cảnh 3D",

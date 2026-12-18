@@ -1,7 +1,6 @@
 {
   "brand": {
-    "name": "Viet Quoc",
-    "tag": "PORTFOLIO · DA LAT",
+    "name": "Nguyen Viet Quoc",
     "subtitle": "Frontend Engineer · Clean code, scalable products, and cozy interactive craft."
   },
   "time": {
@@ -53,7 +52,19 @@
     "copyEmail": "Copy Email",
     "copied": "Copied!",
     "sendEmail": "Send Email",
-    "contactIntro": "Open to discussing Frontend Engineer roles, scalable web architectures, and interesting collaborations."
+    "contactIntro": "Open to discussing Frontend Engineer roles, scalable web architectures, and interesting collaborations.",
+    "monitorTitle": "vietquoc@dalat-studio · projects",
+    "monitorExit": "Leave desk",
+    "monitorHighlights": "Key contributions",
+    "monitorTechStack": "Tech stack",
+    "monitorLinks": "Links & Resources",
+    "monitorProjectCount": "projects",
+    "monitorHint": "Select a project on the left to inspect · Press Esc to return to studio view",
+    "pinboardTitle": "Bookshelf & Pinboard",
+    "pinboardExit": "Leave bookshelf",
+    "pinboardHint": "Click the certification card to verify on Credly · Press Esc to return to studio view",
+    "journeyExit": "Close journey",
+    "journeyZoomPhoto": "View full photo"
   },
   "scene": {
     "ariaLabel": "3D Scene viewport",

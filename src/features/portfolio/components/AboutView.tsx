@@ -1,10 +1,18 @@
-import { MapPin, Sparkles } from 'lucide-react';
+import { Layers, MapPin, Server, Sparkles } from 'lucide-react';
+import type { ComponentType } from 'react';
 import type { Locale } from '@/i18n';
-import { PROFILE_DATA } from '@/shared/data/profile';
+import { CAPABILITY_IDS } from '../constants';
+import { PROFILE_DATA } from '../data';
+import type { CapabilityId } from '../types';
 
 interface AboutViewProps {
   locale: Locale;
 }
+
+const CAPABILITY_ICON_MAP: Record<CapabilityId, ComponentType<{ className?: string }>> = {
+  [CAPABILITY_IDS.FRONTEND]: Layers,
+  [CAPABILITY_IDS.BACKEND]: Server,
+};
 
 export function AboutView({ locale }: AboutViewProps) {
   return (
@@ -24,6 +32,27 @@ export function AboutView({ locale }: AboutViewProps) {
 
       <p className="m-0 text-xs leading-relaxed text-ink">{PROFILE_DATA.summary[locale]}</p>
 
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        {PROFILE_DATA.capabilities.map((cap) => {
+          const Icon = CAPABILITY_ICON_MAP[cap.id];
+          return (
+            <div
+              key={cap.id}
+              className="flex flex-col gap-1 rounded-xl border border-card-border bg-pill/75 p-3"
+            >
+              <div className="flex items-center gap-1.5">
+                <Icon className="h-3.5 w-3.5 shrink-0 text-pine" />
+                <span className="font-display text-xs font-extrabold text-ink">
+                  {cap.label[locale]}
+                </span>
+              </div>
+              <span className="text-[11px] font-semibold text-terracotta">{cap.stack}</span>
+              <p className="m-0 text-[11px] leading-snug text-ink-muted">{cap.detail[locale]}</p>
+            </div>
+          );
+        })}
+      </div>
+
       <div className="grid grid-cols-3 gap-2">
         {PROFILE_DATA.highlights.map((item) => (
           <div
@@ -31,7 +60,7 @@ export function AboutView({ locale }: AboutViewProps) {
             className="flex flex-col gap-1 rounded-xl border border-card-border bg-pill/80 p-2.5"
           >
             <span className="inline-flex items-center gap-1 font-display text-sm font-extrabold text-terracotta">
-              <Sparkles className="h-3 w-3" />
+              <Sparkles className="h-3 w-3 shrink-0" />
               {item.value}
             </span>
             <span className="text-[10px] leading-snug text-ink-muted">{item.label[locale]}</span>

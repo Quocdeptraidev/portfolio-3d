@@ -1,47 +1,8 @@
-import { DEMO_TYPE, EXTERNAL_LINKS, LOCALES, PROJECT_SOURCE } from '@/shared/constants';
-import type { ProjectItem } from '@/shared/types/portfolio';
+import { LOCALES } from '@/shared/constants';
+import { DEMO_TYPE, EXTERNAL_LINKS, PROJECT_SOURCE } from '../constants';
+import type { ProjectItem } from '../types';
 
 export const PROJECTS_DATA: ProjectItem[] = [
-  {
-    id: 'aws-vpc-transit-gateway-workshop',
-    title: 'Advanced VPC Network Architecture with Transit Gateway Workshop',
-    source: PROJECT_SOURCE.GITHUB,
-    role: {
-      [LOCALES.VI]: 'First Cloud Journey Trainee · AWS Study Group Vietnam',
-      [LOCALES.EN]: 'First Cloud Journey Trainee · AWS Study Group Vietnam',
-    },
-    summary: {
-      [LOCALES.VI]:
-        'Workshop cuối kỳ thực tập tại AWS Study Group Việt Nam (7 chương song ngữ Việt–Anh dựng bằng Hugo), hướng dẫn thiết kế và triển khai kiến trúc mạng multi-VPC theo mô hình hub-and-spoke (Hub VPC + Prod/Dev Spoke VPCs) dùng AWS Transit Gateway, tích hợp NAT Gateway, VPC Endpoints, bảo mật đa lớp (Security Groups, NACLs, Flow Logs) và giám sát CloudWatch.',
-      [LOCALES.EN]:
-        'Capstone internship workshop at AWS Study Group Vietnam (7 bilingual EN/VI chapters built with Hugo) guiding the design and deployment of a hub-and-spoke multi-VPC architecture (Hub VPC + Prod/Dev Spoke VPCs) with AWS Transit Gateway, NAT Gateway, VPC Endpoints, multi-layer security (Security Groups, NACLs, Flow Logs), and CloudWatch monitoring.',
-    },
-    tags: ['AWS VPC', 'Transit Gateway', 'EC2', 'Security Groups', 'Hub-and-Spoke'],
-    year: '07/2025',
-    demoUrl: EXTERNAL_LINKS.PROJECTS.AWS_WORKSHOP_DEMO,
-    repoUrl: EXTERNAL_LINKS.PROJECTS.AWS_WORKSHOP_REPO,
-    certificateUrl: EXTERNAL_LINKS.CERTIFICATIONS.AWS_WELL_ARCHITECTED_CREDLY,
-  },
-  {
-    id: 'may-homestay-support-bot',
-    title: 'Mây Homestay Support Bot (AI Messenger MVP)',
-    source: PROJECT_SOURCE.GITHUB,
-    role: {
-      [LOCALES.VI]: 'Tác giả & Kiến trúc hệ thống · Startup MVP',
-      [LOCALES.EN]: 'Creator & System Architect · Startup MVP',
-    },
-    summary: {
-      [LOCALES.VI]:
-        'Dự án khởi nghiệp tự phát triển (giai đoạn MVP Foundation) xây dựng backend bot CSKH cho homestay trên Facebook Messenger. Thiết kế theo Clean Architecture (Ports & Adapters) với FastAPI, PostgreSQL async, Redis idempotency và tách biệt OpenAI khỏi deterministic business rules để trích xuất nhu cầu đặt phòng, kèm cơ chế fallback và cảnh báo Telegram cho chủ nhà.',
-      [LOCALES.EN]:
-        'Self-initiated startup MVP foundation for an AI-powered homestay customer support backend on Facebook Messenger. Designed with Clean Architecture (Ports & Adapters) using FastAPI, async PostgreSQL, Redis idempotency, and deterministic business rules decoupled from OpenAI to extract booking intent with safe fallbacks and Telegram human-handoff alerts.',
-    },
-    tags: ['Python', 'FastAPI', 'Clean Architecture', 'PostgreSQL', 'Redis', 'OpenAI'],
-    year: '06/2026',
-    demoUrl: EXTERNAL_LINKS.PROJECTS.SUPPORT_HOME_BOT_VIDEO,
-    demoType: DEMO_TYPE.VIDEO,
-    repoUrl: EXTERNAL_LINKS.PROJECTS.SUPPORT_HOME_BOT_REPO,
-  },
   {
     id: 'ruou-catalog',
     title: 'Ruou Catalog · Storefront & Admin CMS',
@@ -76,6 +37,46 @@ export const PROJECTS_DATA: ProjectItem[] = [
     tags: ['React 19', 'TypeScript', 'Three.js', 'R3F', 'Tailwind v4'],
     year: '2026',
     repoUrl: EXTERNAL_LINKS.PROJECTS.DALAT_PORTFOLIO_REPO,
+  },
+  {
+    id: 'may-homestay-support-bot',
+    title: 'Mây Homestay Support Bot (AI Messenger MVP)',
+    source: PROJECT_SOURCE.GITHUB,
+    role: {
+      [LOCALES.VI]: 'Tác giả & Kiến trúc hệ thống · Startup MVP',
+      [LOCALES.EN]: 'Creator & System Architect · Startup MVP',
+    },
+    summary: {
+      [LOCALES.VI]:
+        'Dự án khởi nghiệp tự phát triển (giai đoạn MVP Foundation) xây dựng backend bot CSKH cho homestay trên Facebook Messenger. Thiết kế theo Clean Architecture (Ports & Adapters) với FastAPI, PostgreSQL async, Redis idempotency và tách biệt OpenAI khỏi deterministic business rules để trích xuất nhu cầu đặt phòng, kèm cơ chế fallback và cảnh báo Telegram cho chủ nhà.',
+      [LOCALES.EN]:
+        'Self-initiated startup MVP foundation for an AI-powered homestay customer support backend on Facebook Messenger. Designed with Clean Architecture (Ports & Adapters) using FastAPI, async PostgreSQL, Redis idempotency, and deterministic business rules decoupled from OpenAI to extract booking intent with safe fallbacks and Telegram human-handoff alerts.',
+    },
+    tags: ['Python', 'FastAPI', 'Clean Architecture', 'PostgreSQL', 'Redis', 'OpenAI'],
+    year: '06/2026',
+    demoUrl: EXTERNAL_LINKS.PROJECTS.SUPPORT_HOME_BOT_VIDEO,
+    demoType: DEMO_TYPE.VIDEO,
+    repoUrl: EXTERNAL_LINKS.PROJECTS.SUPPORT_HOME_BOT_REPO,
+  },
+  {
+    id: 'aws-vpc-transit-gateway-workshop',
+    title: 'Advanced VPC Network Architecture with Transit Gateway Workshop',
+    source: PROJECT_SOURCE.GITHUB,
+    role: {
+      [LOCALES.VI]: 'First Cloud Journey Trainee · AWS Study Group Vietnam',
+      [LOCALES.EN]: 'First Cloud Journey Trainee · AWS Study Group Vietnam',
+    },
+    summary: {
+      [LOCALES.VI]:
+        'Workshop cuối kỳ thực tập tại AWS Study Group Việt Nam (7 chương song ngữ Việt–Anh dựng bằng Hugo), hướng dẫn thiết kế và triển khai kiến trúc mạng multi-VPC theo mô hình hub-and-spoke (Hub VPC + Prod/Dev Spoke VPCs) dùng AWS Transit Gateway, tích hợp NAT Gateway, VPC Endpoints, bảo mật đa lớp (Security Groups, NACLs, Flow Logs) và giám sát CloudWatch.',
+      [LOCALES.EN]:
+        'Capstone internship workshop at AWS Study Group Vietnam (7 bilingual EN/VI chapters built with Hugo) guiding the design and deployment of a hub-and-spoke multi-VPC architecture (Hub VPC + Prod/Dev Spoke VPCs) with AWS Transit Gateway, NAT Gateway, VPC Endpoints, multi-layer security (Security Groups, NACLs, Flow Logs), and CloudWatch monitoring.',
+    },
+    tags: ['AWS VPC', 'Transit Gateway', 'EC2', 'Security Groups', 'Hub-and-Spoke'],
+    year: '05/2025 — 08/2025',
+    demoUrl: EXTERNAL_LINKS.PROJECTS.AWS_WORKSHOP_DEMO,
+    repoUrl: EXTERNAL_LINKS.PROJECTS.AWS_WORKSHOP_REPO,
+    certificateUrl: EXTERNAL_LINKS.CERTIFICATIONS.AWS_WELL_ARCHITECTED_CREDLY,
   },
   {
     id: 'dat-enterprise-crm-platform',
