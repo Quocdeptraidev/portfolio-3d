@@ -1,5 +1,5 @@
 import awsPhoto from '@/assets/images/aws.png';
-import mebiPhoto from '@/assets/images/mebi.jpg';
+import mebiPhoto from '@/assets/images/mebi.webp';
 import { LOCALES } from '@/shared/constants';
 import { EXTERNAL_LINKS, PIN_ACCENT, TECH_ICON_IDS } from '../constants';
 import type { CertificationItem, ExperienceItem, SkillGroup } from '../types';

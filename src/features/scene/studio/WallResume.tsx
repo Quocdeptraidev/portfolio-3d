@@ -1,18 +1,17 @@
 import { type ThreeEvent, useFrame } from '@react-three/fiber';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
+import { useSceneStore } from '@/features/scene/store/useSceneStore';
+import { EXTERNAL_LINK_PROPS, RESUME_PDF_PATH, SCENE_PROP_IDS } from '@/shared/constants';
 import { damp } from '@/shared/utils/math';
 import { createResumeSheetTexture } from '@/shared/utils/proceduralTextures';
-
-interface WallResumeProps {
-  onOpenResume: () => void;
-}
 
 const FLOOR_Y = 0.17;
 // Mảng tường gỗ sau bên phải ô cửa sổ Đà Lạt (nằm gọn giữa khung cửa sổ và cột góc phải)
 const WALL_RESUME_POS: [number, number, number] = [2.04, FLOOR_Y + 1.66, -2.24];
 
-export function WallResume({ onOpenResume }: WallResumeProps) {
+export function WallResume() {
+  const setHoveredProp = useSceneStore((state) => state.setHoveredProp);
   const [isHovered, setIsHovered] = useState(false);
   const boardGroupRef = useRef<THREE.Group>(null);
   const elapsedRef = useRef(0);
@@ -50,10 +49,12 @@ export function WallResume({ onOpenResume }: WallResumeProps) {
   useEffect(() => {
     if (!isHovered) return;
     document.body.style.cursor = 'pointer';
+    setHoveredProp(SCENE_PROP_IDS.WALL_RESUME);
     return () => {
       document.body.style.cursor = 'auto';
+      setHoveredProp(null);
     };
-  }, [isHovered]);
+  }, [isHovered, setHoveredProp]);
 
   useFrame((_, rawDelta) => {
     const delta = Math.min(rawDelta, 0.1);
@@ -80,7 +81,7 @@ export function WallResume({ onOpenResume }: WallResumeProps) {
 
   const handleClick = (event: ThreeEvent<MouseEvent>) => {
     event.stopPropagation();
-    onOpenResume();
+    window.open(RESUME_PDF_PATH, EXTERNAL_LINK_PROPS.target, EXTERNAL_LINK_PROPS.rel);
   };
 
   const handlePointerOver = (event: ThreeEvent<PointerEvent>) => {

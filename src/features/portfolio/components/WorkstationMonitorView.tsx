@@ -46,7 +46,7 @@ export function WorkstationMonitorView({ locale, onClose }: WorkstationMonitorVi
 
   return (
     <section
-      className="animate-monitor-in pointer-events-auto flex w-full max-w-4xl transform-gpu flex-col items-center"
+      className="animate-monitor-in pointer-events-auto flex w-full max-w-5xl transform-gpu flex-col items-center"
       aria-label={t.panel.monitorTitle}
     >
       {/* Viền màn hình máy tính đồng bộ màu với monitor 3D trên bàn gỗ */}

@@ -24,14 +24,6 @@
     "experience": "Journey",
     "contact": "Contact"
   },
-  "welcome": {
-    "badge": "A PEACEFUL BEGINNING",
-    "title": "Good morning, Da Lat",
-    "body": "The little wooden studio among the pines is awake. Orbit freely, switch between soft morning sun and gentle night, and click any object to explore Nguyen Viet Quoc's portfolio.",
-    "hintClick": "Click any 3D object or use the bottom bar to explore",
-    "hintKeys": "Shortcuts: Q / E rotate · R reset · T day/night · 1–5 jump to section",
-    "cta": "Explore Studio"
-  },
   "panel": {
     "close": "Close details panel",
     "filterAll": "All",
@@ -67,17 +59,19 @@
     "journeyZoomPhoto": "View full photo"
   },
   "resume": {
-    "viewCta": "View / Download CV (PDF)",
-    "modalTitle": "CV · Nguyen Viet Quoc",
-    "openNewTab": "Open in new tab",
-    "downloadPdf": "Download PDF",
-    "close": "Close resume preview",
-    "embedFallbackHint": "If your mobile browser does not preview PDFs inline, open it in a new tab or download it directly."
+    "viewCta": "View / Download CV (PDF)"
   },
   "scene": {
     "ariaLabel": "3D Scene viewport",
     "readyTitle": "3D Scene Viewport (Ready)",
     "readyDescriptionDay": "Lighting: Soft morning sun (Day).",
-    "readyDescriptionNight": "Lighting: Gentle night (Night)."
+    "readyDescriptionNight": "Lighting: Gentle night (Night).",
+    "webglFallbackTitle": "3D WebGL view is unavailable on this browser",
+    "webglFallbackBody": "You can still explore all portfolio sections—About, Projects, Skills, Journey, Contact, and Resume—using the navigation bar below.",
+    "props": {
+      "wallResume": "Hanging CV · Click to preview & download PDF",
+      "windChime": "Wooden eaves wind chime · Click to ring",
+      "gardenPatch": "Hydrangea garden · Click to water the blooms"
+    }
   }
 }

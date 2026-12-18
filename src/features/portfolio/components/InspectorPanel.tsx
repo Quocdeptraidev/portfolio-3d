@@ -45,7 +45,7 @@ export function InspectorPanel({ locale }: InspectorPanelProps) {
 
   return (
     <aside
-      className="pointer-events-auto flex max-h-[62dvh] w-full max-w-md transform-gpu flex-col overflow-hidden rounded-card border border-card-border bg-card shadow-soft"
+      className="pointer-events-auto flex max-h-[72dvh] w-full max-w-lg transform-gpu flex-col overflow-hidden rounded-card border border-card-border bg-card shadow-soft"
       aria-label={hotspot.objectName[locale]}
     >
       <div className="flex items-center justify-between gap-3 border-b border-card-border px-5 py-3.5">

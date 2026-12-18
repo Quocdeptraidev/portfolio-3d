@@ -2,6 +2,7 @@ import { type ThreeEvent, useFrame } from '@react-three/fiber';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { useSceneStore } from '@/features/scene/store/useSceneStore';
+import { SCENE_PROP_IDS } from '@/shared/constants';
 import { damp } from '@/shared/utils/math';
 import { playWindChimeSound } from '../utils/windChimeAudio';
 
@@ -29,6 +30,7 @@ const CHIME_ANCHOR_POS: [number, number, number] = [2.22, 3.05, -1.25];
 
 export function WindChime() {
   const isPaused = useSceneStore((state) => state.isPaused);
+  const setHoveredProp = useSceneStore((state) => state.setHoveredProp);
   const [isHovered, setIsHovered] = useState(false);
 
   const assemblyRef = useRef<THREE.Group>(null);
@@ -62,10 +64,12 @@ export function WindChime() {
   useEffect(() => {
     if (!isHovered) return;
     document.body.style.cursor = 'pointer';
+    setHoveredProp(SCENE_PROP_IDS.WIND_CHIME);
     return () => {
       document.body.style.cursor = 'auto';
+      setHoveredProp(null);
     };
-  }, [isHovered]);
+  }, [isHovered, setHoveredProp]);
 
   useFrame((_, rawDelta) => {
     const delta = Math.min(rawDelta, 0.1);

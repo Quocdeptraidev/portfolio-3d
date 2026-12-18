@@ -5,12 +5,6 @@ export const CONTACT_EMAIL_PARTS = {
   domain: 'gmail.com',
 } as const;
 
-/**
- * Đường dẫn file PDF CV đặt trong thư mục public/cv/ để hiển thị trực tiếp và tải xuống.
- */
-export const RESUME_PDF_PATH = '/cv/cv-nguyenvietquoc.pdf' as const;
-export const RESUME_DOWNLOAD_FILENAME = 'CV-Nguyen-Viet-Quoc.pdf' as const;
-
 export const EXTERNAL_LINKS = {
   SOCIAL: {
     GITHUB: 'https://github.com/Quocdeptraidev',
@@ -22,6 +16,7 @@ export const EXTERNAL_LINKS = {
     SUPPORT_HOME_BOT_VIDEO:
       'https://drive.google.com/drive/folders/1okDP_Osnf0vVKFso-5l1_gyGOm_VAIc9',
     SUPPORT_HOME_BOT_REPO: 'https://github.com/Quocdeptraidev/support-home-bot',
+    DALAT_PORTFOLIO_DEMO: 'https://nguyenvietquocportfolio-zeta.vercel.app/',
     DALAT_PORTFOLIO_REPO: 'https://github.com/Quocdeptraidev/portfolio-3d',
     TRAM_DIEN_XANH_PLAY_STORE:
       'https://play.google.com/store/apps/details?id=com.tramdienxanh.customer',
