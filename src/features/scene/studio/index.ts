@@ -3,5 +3,7 @@ export { BookshelfWall } from './BookshelfWall';
 export { DalatStudio } from './DalatStudio';
 export { GardenPatch } from './GardenPatch';
 export { TeaCorner } from './TeaCorner';
+export { WallResume } from './WallResume';
+export { WindChime } from './WindChime';
 export { WoodenCabin } from './WoodenCabin';
 export { WorkDesk } from './WorkDesk';

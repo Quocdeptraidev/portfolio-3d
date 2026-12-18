@@ -66,6 +66,14 @@
     "journeyExit": "Close journey",
     "journeyZoomPhoto": "View full photo"
   },
+  "resume": {
+    "viewCta": "View / Download CV (PDF)",
+    "modalTitle": "CV · Nguyen Viet Quoc",
+    "openNewTab": "Open in new tab",
+    "downloadPdf": "Download PDF",
+    "close": "Close resume preview",
+    "embedFallbackHint": "If your mobile browser does not preview PDFs inline, open it in a new tab or download it directly."
+  },
   "scene": {
     "ariaLabel": "3D Scene viewport",
     "readyTitle": "3D Scene Viewport (Ready)",

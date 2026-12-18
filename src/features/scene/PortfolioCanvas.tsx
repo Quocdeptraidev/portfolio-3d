@@ -10,9 +10,10 @@ import { DEFAULT_CAMERA_PRESET } from '@/shared/constants/scene';
 
 interface PortfolioCanvasProps {
   locale: Locale;
+  onOpenResume: () => void;
 }
 
-export function PortfolioCanvas({ locale }: PortfolioCanvasProps) {
+export function PortfolioCanvas({ locale, onOpenResume }: PortfolioCanvasProps) {
   const selectHotspot = useSceneStore((state) => state.selectHotspot);
   const t = getTranslations(locale);
 
@@ -38,7 +39,7 @@ export function PortfolioCanvas({ locale }: PortfolioCanvasProps) {
           <LightingAndSky />
           <CameraRig />
           <TerrainBase />
-          <DalatStudio />
+          <DalatStudio onOpenResume={onOpenResume} />
           <PineTrees />
           <Atmosphere />
         </Suspense>
