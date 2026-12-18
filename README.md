@@ -295,8 +295,8 @@ Built your own portfolio from this template? **Open a Pull Request** to add your
 
 Built your own portfolio from this template? **Open a Pull Request** to add your site to the table below — we'd love to feature your studio!
 
-| Author          | Live Portfolio                                                                          | Customization Highlights                                       |
-| :-------------- | :-------------------------------------------------------------------------------------- | :------------------------------------------------------------- |
+| Author               | Live Portfolio                                                                              | Customization Highlights                                       |
+| :------------------- | :------------------------------------------------------------------------------------------ | :------------------------------------------------------------- |
 | **Nguyen Viet Quoc** | [nguyenvietquocportfolio-zeta.vercel.app](https://nguyenvietquocportfolio-zeta.vercel.app/) | Original Da Lat wooden studio (VI/EN · Day/Night · Wind Chime) |
 
 > **How to add yours:** Fork the repo, add a row to the table above in `README.md`, and submit a Pull Request with title `docs(showcase): add <your-name> portfolio`.
