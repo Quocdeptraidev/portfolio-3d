@@ -1,6 +1,8 @@
 import { type ThreeEvent, useFrame } from '@react-three/fiber';
 import { useEffect, useRef, useState } from 'react';
 import type * as THREE from 'three';
+import { useSceneStore } from '@/features/scene/store/useSceneStore';
+import { SCENE_PROP_IDS } from '@/shared/constants';
 import { damp } from '@/shared/utils/math';
 
 const HYDRANGEA_BLOOMS: Array<{ pos: [number, number, number]; color: string; r: number }> = [
@@ -29,6 +31,7 @@ function getBloomTargetScale(isWatering: boolean, isHovered: boolean, pulse: num
 }
 
 export function GardenPatch() {
+  const setHoveredProp = useSceneStore((state) => state.setHoveredProp);
   const [isHovered, setIsHovered] = useState(false);
   const wateringRemainingRef = useRef(0);
   const elapsedRef = useRef(0);
@@ -40,10 +43,12 @@ export function GardenPatch() {
   useEffect(() => {
     if (!isHovered) return;
     document.body.style.cursor = 'pointer';
+    setHoveredProp(SCENE_PROP_IDS.GARDEN_PATCH);
     return () => {
       document.body.style.cursor = 'auto';
+      setHoveredProp(null);
     };
-  }, [isHovered]);
+  }, [isHovered, setHoveredProp]);
 
   useFrame((_, rawDelta) => {
     const delta = Math.min(rawDelta, 0.1);

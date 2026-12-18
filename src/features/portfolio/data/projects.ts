@@ -36,6 +36,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     },
     tags: ['React 19', 'TypeScript', 'Three.js', 'R3F', 'Tailwind v4'],
     year: '2026',
+    demoUrl: EXTERNAL_LINKS.PROJECTS.DALAT_PORTFOLIO_DEMO,
     repoUrl: EXTERNAL_LINKS.PROJECTS.DALAT_PORTFOLIO_REPO,
   },
   {

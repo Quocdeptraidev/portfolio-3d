@@ -1,9 +1,9 @@
 import { FileText, Layers, MapPin, Server, Sparkles } from 'lucide-react';
 import type { ComponentType } from 'react';
 import { getTranslations, type Locale } from '@/i18n';
+import { EXTERNAL_LINK_PROPS, RESUME_PDF_PATH } from '@/shared/constants';
 import { CAPABILITY_IDS } from '../constants';
 import { PROFILE_DATA } from '../data';
-import { useResumeModalStore } from '../store';
 import type { CapabilityId } from '../types';
 
 interface AboutViewProps {
@@ -16,7 +16,6 @@ const CAPABILITY_ICON_MAP: Record<CapabilityId, ComponentType<{ className?: stri
 };
 
 export function AboutView({ locale }: AboutViewProps) {
-  const openResume = useResumeModalStore((state) => state.openResume);
   const t = getTranslations(locale);
 
   return (
@@ -72,14 +71,14 @@ export function AboutView({ locale }: AboutViewProps) {
         ))}
       </div>
 
-      <button
-        type="button"
-        onClick={openResume}
+      <a
+        href={RESUME_PDF_PATH}
+        {...EXTERNAL_LINK_PROPS}
         className="inline-flex items-center justify-center gap-2 rounded-xl bg-pill-active px-4 py-2.5 text-xs font-semibold text-on-accent shadow-soft"
       >
         <FileText className="h-3.5 w-3.5" />
         <span>{t.resume.viewCta}</span>
-      </button>
+      </a>
     </div>
   );
 }

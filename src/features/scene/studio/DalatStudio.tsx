@@ -7,11 +7,7 @@ import { WindChime } from './WindChime';
 import { WoodenCabin } from './WoodenCabin';
 import { WorkDesk } from './WorkDesk';
 
-interface DalatStudioProps {
-  onOpenResume: () => void;
-}
-
-export function DalatStudio({ onOpenResume }: DalatStudioProps) {
+export function DalatStudio() {
   return (
     <group name="dalat-studio">
       <WoodenCabin />
@@ -19,7 +15,7 @@ export function DalatStudio({ onOpenResume }: DalatStudioProps) {
       <BookshelfWall />
       <AvatarCharacter />
       <TeaCorner />
-      <WallResume onOpenResume={onOpenResume} />
+      <WallResume />
       <WindChime />
       <GardenPatch />
     </group>

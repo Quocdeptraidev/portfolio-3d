@@ -1,16 +1,14 @@
 import { Check, Copy, ExternalLink, FileText, Github, Linkedin, Mail } from 'lucide-react';
 import { getTranslations, type Locale } from '@/i18n';
-import { EXTERNAL_LINK_PROPS } from '@/shared/constants';
+import { EXTERNAL_LINK_PROPS, RESUME_PDF_PATH } from '@/shared/constants';
 import { PROFILE_DATA } from '../data';
 import { useCopyEmail } from '../hooks';
-import { useResumeModalStore } from '../store';
 
 interface ContactViewProps {
   locale: Locale;
 }
 
 export function ContactView({ locale }: ContactViewProps) {
-  const openResume = useResumeModalStore((state) => state.openResume);
   const t = getTranslations(locale);
   const { contactEmail, mailtoHref, hasCopied, handleCopyEmail } = useCopyEmail(
     PROFILE_DATA.emailUser,
@@ -71,14 +69,14 @@ export function ContactView({ locale }: ContactViewProps) {
           {t.panel.sendEmail}
         </a>
 
-        <button
-          type="button"
-          onClick={openResume}
+        <a
+          href={RESUME_PDF_PATH}
+          {...EXTERNAL_LINK_PROPS}
           className="inline-flex items-center justify-center gap-2 rounded-xl border border-card-border bg-pill px-4 py-2.5 text-xs font-semibold text-ink transition-colors hover:border-pine/45"
         >
           <FileText className="h-4 w-4 text-terracotta" />
           <span>{t.resume.viewCta}</span>
-        </button>
+        </a>
       </div>
     </div>
   );

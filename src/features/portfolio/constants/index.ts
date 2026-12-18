@@ -1,9 +1,4 @@
-export {
-  CONTACT_EMAIL_PARTS,
-  EXTERNAL_LINKS,
-  RESUME_DOWNLOAD_FILENAME,
-  RESUME_PDF_PATH,
-} from './links';
+export { CONTACT_EMAIL_PARTS, EXTERNAL_LINKS } from './links';
 export {
   CAPABILITY_IDS,
   DEMO_TYPE,

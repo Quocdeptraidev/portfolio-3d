@@ -15,3 +15,14 @@ export const HOTSPOT_IDS = {
   EXPERIENCE: 'experience',
   CONTACT: 'contact',
 } as const;
+
+export const SCENE_PROP_IDS = {
+  WALL_RESUME: 'wallResume',
+  WIND_CHIME: 'windChime',
+  GARDEN_PATCH: 'gardenPatch',
+} as const;
+
+export const STORAGE_KEYS = {
+  LOCALE: 'dalat-portfolio:locale',
+  TIME_OF_DAY: 'dalat-portfolio:time-of-day',
+} as const;

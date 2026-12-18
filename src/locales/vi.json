@@ -24,14 +24,6 @@
     "experience": "Hành trình",
     "contact": "Liên hệ"
   },
-  "welcome": {
-    "badge": "MỘT KHỞI ĐẦU BÌNH YÊN",
-    "title": "Chào buổi sáng, Đà Lạt",
-    "body": "Góc studio nhỏ đã thức giấc giữa đồi thông. Bạn có thể xoay góc nhìn, đổi nắng sáng sang đêm dịu và chạm vào từng đồ vật để khám phá hồ sơ của Nguyễn Viết Quốc.",
-    "hintClick": "Chạm vào đồ vật hoặc chọn thanh dưới để khám phá",
-    "hintKeys": "Phím tắt: Q / E xoay · R đặt lại · T ngày/đêm · 1–5 chọn mục",
-    "cta": "Bắt đầu khám phá"
-  },
   "panel": {
     "close": "Đóng bảng thông tin",
     "filterAll": "Tất cả",
@@ -67,17 +59,19 @@
     "journeyZoomPhoto": "Xem ảnh lớn"
   },
   "resume": {
-    "viewCta": "Xem / Tải CV (PDF)",
-    "modalTitle": "CV · Nguyen Viet Quoc",
-    "openNewTab": "Mở tab mới",
-    "downloadPdf": "Tải PDF",
-    "close": "Đóng cửa sổ CV",
-    "embedFallbackHint": "Nếu trình duyệt di động chưa hiển thị trực tiếp PDF, bạn có thể mở ở tab mới hoặc tải xuống."
+    "viewCta": "Xem / Tải CV (PDF)"
   },
   "scene": {
     "ariaLabel": "Khu vực hiển thị cảnh 3D",
     "readyTitle": "Khu vực Scene 3D (Sẵn sàng)",
     "readyDescriptionDay": "Chế độ ánh sáng: Nắng nhẹ, se lạnh (Ban ngày).",
-    "readyDescriptionNight": "Chế độ ánh sáng: Đêm dịu dàng (Ban đêm)."
+    "readyDescriptionNight": "Chế độ ánh sáng: Đêm dịu dàng (Ban đêm).",
+    "webglFallbackTitle": "Trình duyệt hiện chưa bật chế độ đồ họa 3D (WebGL)",
+    "webglFallbackBody": "Bạn vẫn có thể khám phá đầy đủ hồ sơ, dự án, kỹ năng, hành trình và CV của Nguyễn Viết Quốc bằng thanh điều hướng bên dưới.",
+    "props": {
+      "wallResume": "Tờ CV treo tường · Bấm để xem & tải PDF",
+      "windChime": "Chuông gió hiên gỗ · Bấm để rung chuông",
+      "gardenPatch": "Vườn cẩm tú cầu · Bấm để tưới hoa"
+    }
   }
 }

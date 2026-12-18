@@ -9,6 +9,7 @@ import { getHotspotById } from '@/shared/config/hotspots';
 import { HOTSPOT_IDS } from '@/shared/constants';
 import { CAMERA_LIMITS, DEFAULT_CAMERA_PRESET } from '@/shared/constants/scene';
 import type { CameraPreset, HotspotId } from '@/shared/types/common';
+import { clamp } from '@/shared/utils/math';
 
 const Y_AXIS = new THREE.Vector3(0, 1, 0);
 const tempOffset = new THREE.Vector3();
@@ -23,9 +24,32 @@ function resolveCameraPreset(activeHotspot: HotspotId | null): CameraPreset {
   return getHotspotById(activeHotspot)?.camera ?? DEFAULT_CAMERA_PRESET;
 }
 
+function getPortraitDistanceScale(aspect: number, isCloseup: boolean): number {
+  if (aspect >= 1) return 1;
+  const maxScale = isCloseup ? CAMERA_LIMITS.portraitCloseupScale : CAMERA_LIMITS.portraitMaxScale;
+  return clamp(1 / Math.sqrt(Math.max(aspect, 0.35)), 1, maxScale);
+}
+
+function applyPresetWithResponsiveScale(
+  preset: CameraPreset,
+  aspect: number,
+  isCloseup: boolean,
+  outPosition: THREE.Vector3,
+  outTarget: THREE.Vector3,
+): void {
+  outTarget.set(...preset.target);
+  outPosition.set(...preset.position);
+
+  const scale = getPortraitDistanceScale(aspect, isCloseup);
+  if (scale === 1) return;
+
+  tempOffset.subVectors(outPosition, outTarget).multiplyScalar(scale);
+  outPosition.copy(outTarget).add(tempOffset);
+}
+
 export function CameraRig() {
   const controlsRef = useRef<ComponentRef<typeof OrbitControls>>(null);
-  const { camera } = useThree();
+  const { camera, size } = useThree();
 
   const activeHotspot = useSceneStore((state) => state.activeHotspot);
   const cameraCommand = useSceneStore((state) => state.cameraCommand);
@@ -35,16 +59,24 @@ export function CameraRig() {
   const isTransitioningRef = useRef(false);
   const lastCommandSeqRef = useRef(0);
 
+  const aspect = size.height > 0 ? size.width / size.height : 1;
+  const isCloseupFocus = activeHotspot !== null && CLOSEUP_HOTSPOTS.has(activeHotspot);
+
   // Kích hoạt bộ điều khiển phím tắt toàn cục (Q/E/R/T/Space/Esc/1-5)
   useSceneKeyboardControls();
 
-  // Focus mượt khi chọn hoặc bỏ chọn một hotspot
+  // Focus mượt khi chọn/bỏ chọn hotspot hoặc đổi tỉ lệ khung hình (mobile dọc <-> ngang)
   useEffect(() => {
     const preset = resolveCameraPreset(activeHotspot);
-    desiredPositionRef.current.set(...preset.position);
-    desiredTargetRef.current.set(...preset.target);
+    applyPresetWithResponsiveScale(
+      preset,
+      aspect,
+      isCloseupFocus,
+      desiredPositionRef.current,
+      desiredTargetRef.current,
+    );
     isTransitioningRef.current = true;
-  }, [activeHotspot]);
+  }, [activeHotspot, aspect, isCloseupFocus]);
 
   // Thực thi lệnh xoay / đặt lại từ useCameraController
   useEffect(() => {
@@ -54,8 +86,13 @@ export function CameraRig() {
     lastCommandSeqRef.current = cameraCommand.seq;
 
     if (cameraCommand.type === CAMERA_COMMANDS.RESET) {
-      desiredPositionRef.current.set(...DEFAULT_CAMERA_PRESET.position);
-      desiredTargetRef.current.set(...DEFAULT_CAMERA_PRESET.target);
+      applyPresetWithResponsiveScale(
+        DEFAULT_CAMERA_PRESET,
+        aspect,
+        false,
+        desiredPositionRef.current,
+        desiredTargetRef.current,
+      );
       isTransitioningRef.current = true;
       return;
     }
@@ -74,7 +111,7 @@ export function CameraRig() {
     desiredTargetRef.current.copy(currentTarget);
     desiredPositionRef.current.copy(currentTarget).add(tempOffset);
     isTransitioningRef.current = true;
-  }, [camera, cameraCommand]);
+  }, [aspect, camera, cameraCommand]);
 
   useFrame((_, rawDelta) => {
     const controls = controlsRef.current;
@@ -94,7 +131,6 @@ export function CameraRig() {
     }
   });
 
-  const isCloseupFocus = activeHotspot !== null && CLOSEUP_HOTSPOTS.has(activeHotspot);
   const activeMinDistance = isCloseupFocus
     ? CAMERA_LIMITS.monitorMinDistance
     : CAMERA_LIMITS.minDistance;

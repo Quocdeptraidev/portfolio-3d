@@ -29,7 +29,7 @@ export function SkillsPinboardView({ locale, onClose }: SkillsPinboardViewProps)
 
   return (
     <section
-      className="animate-monitor-in pointer-events-auto flex w-full max-w-4xl transform-gpu flex-col items-center"
+      className="animate-monitor-in pointer-events-auto flex w-full max-w-6xl transform-gpu flex-col items-center"
       aria-label={t.panel.pinboardTitle}
     >
       {/* Khung gỗ bảng ghim đồng bộ với BookshelfWall 3D */}
