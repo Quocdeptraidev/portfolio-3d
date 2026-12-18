@@ -1,5 +1,5 @@
 import { Moon, Sun } from 'lucide-react';
-import { InspectorPanel } from '@/features/portfolio';
+import { InspectorPanel, ResumeModal } from '@/features/portfolio';
 import { useCameraController, useSceneStore } from '@/features/scene';
 import { getTranslations, type Locale } from '@/i18n';
 import { HOTSPOTS } from '@/shared/config/hotspots';
@@ -99,6 +99,7 @@ export function HudOverlay({ locale, onToggleLocale }: HudOverlayProps) {
       </footer>
 
       <WelcomeModal locale={locale} />
+      <ResumeModal locale={locale} />
     </div>
   );
 }

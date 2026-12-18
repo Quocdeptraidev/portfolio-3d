@@ -248,3 +248,65 @@ export function createRugTexture(): THREE.CanvasTexture {
   texture.needsUpdate = true;
   return texture;
 }
+
+/**
+ * Tạo procedural texture tờ giấy CV A4 treo tường dễ nhận diện từ góc nhìn 3D.
+ * Caller cần gọi `texture.dispose()` khi unmount.
+ */
+export function createResumeSheetTexture(): THREE.CanvasTexture {
+  const width = 256;
+  const height = 340;
+  const { canvas, ctx } = createOffscreenCanvas(width, height);
+
+  if (ctx) {
+    // Nền giấy kem ấm áp chuẩn A4
+    ctx.fillStyle = '#fbf7ee';
+    ctx.fillRect(0, 0, width, height);
+
+    // Dải tiêu đề xanh thông phía trên
+    ctx.fillStyle = '#536b4b';
+    ctx.fillRect(0, 0, width, 86);
+
+    // Chữ "CV" lớn nổi bật giúp nhà tuyển dụng nhận ra ngay từ góc nhìn xa
+    ctx.fillStyle = '#fbf7ee';
+    ctx.font = '800 44px sans-serif';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('CV', 22, 46);
+
+    // Badge cam đất nhỏ góc phải tiêu đề
+    ctx.fillStyle = '#d78a60';
+    ctx.fillRect(102, 26, 130, 14);
+    ctx.fillStyle = 'rgba(251, 247, 238, 0.78)';
+    ctx.fillRect(102, 49, 98, 9);
+    ctx.fillRect(102, 64, 72, 7);
+
+    // Các khối nội dung mô phỏng mục Summary, Experience, Projects, Skills
+    const sections = [
+      { y: 108, titleW: 86, lines: [208, 192, 165] },
+      { y: 176, titleW: 104, lines: [204, 180, 196] },
+      { y: 244, titleW: 78, lines: [188, 152] },
+    ];
+
+    sections.forEach((section) => {
+      ctx.fillStyle = '#c4744b';
+      ctx.fillRect(22, section.y, section.titleW, 9);
+
+      ctx.fillStyle = '#8b9687';
+      section.lines.forEach((lineWidth, idx) => {
+        ctx.fillRect(22, section.y + 18 + idx * 13, lineWidth, 6);
+      });
+    });
+
+    // Hàng tag kỹ năng nhỏ dưới chân trang
+    const tagColors = ['#657b56', '#d78a60', '#c99a55', '#536b4b'];
+    tagColors.forEach((color, idx) => {
+      ctx.fillStyle = color;
+      ctx.fillRect(22 + idx * 54, 304, 46, 14);
+    });
+  }
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.needsUpdate = true;
+  return texture;
+}

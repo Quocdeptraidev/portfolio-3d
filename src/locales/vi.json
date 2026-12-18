@@ -66,6 +66,14 @@
     "journeyExit": "Đóng hành trình",
     "journeyZoomPhoto": "Xem ảnh lớn"
   },
+  "resume": {
+    "viewCta": "Xem / Tải CV (PDF)",
+    "modalTitle": "CV · Nguyen Viet Quoc",
+    "openNewTab": "Mở tab mới",
+    "downloadPdf": "Tải PDF",
+    "close": "Đóng cửa sổ CV",
+    "embedFallbackHint": "Nếu trình duyệt di động chưa hiển thị trực tiếp PDF, bạn có thể mở ở tab mới hoặc tải xuống."
+  },
   "scene": {
     "ariaLabel": "Khu vực hiển thị cảnh 3D",
     "readyTitle": "Khu vực Scene 3D (Sẵn sàng)",
