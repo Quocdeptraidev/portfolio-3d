@@ -52,18 +52,24 @@ export function WorkDesk() {
   }, [lampBulbMaterial, screenMaterial, screenTexture]);
 
   useFrame((_, rawDelta) => {
-    const delta = Math.min(rawDelta, 0.1);
     const isDay = timeOfDay === TIME_OF_DAY.DAY;
     const isMonitorFocused = activeHotspot === HOTSPOT_IDS.PROJECTS;
+    const targetScreen = getScreenTargetEmissive(isDay, isMonitorFocused);
+    const targetLamp = isDay ? 0.2 : 2.2;
+    const screenSettled = Math.abs(screenMaterial.emissiveIntensity - targetScreen) < 0.002;
+    const lampSettled = Math.abs(lampBulbMaterial.emissiveIntensity - targetLamp) < 0.002;
+    if (screenSettled && lampSettled) return;
+
+    const delta = Math.min(rawDelta, 0.1);
     screenMaterial.emissiveIntensity = damp(
       screenMaterial.emissiveIntensity,
-      getScreenTargetEmissive(isDay, isMonitorFocused),
+      targetScreen,
       3.5,
       delta,
     );
     lampBulbMaterial.emissiveIntensity = damp(
       lampBulbMaterial.emissiveIntensity,
-      isDay ? 0.2 : 2.2,
+      targetLamp,
       3.5,
       delta,
     );

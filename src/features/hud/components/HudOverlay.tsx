@@ -82,7 +82,7 @@ export function HudOverlay({ locale, onToggleLocale }: HudOverlayProps) {
           <div className="hidden sm:block sm:w-44" />
 
           <nav
-            className="pointer-events-auto flex flex-wrap items-center justify-center gap-2 rounded-card border border-card-border bg-card p-2 shadow-soft backdrop-blur-sm"
+            className="pointer-events-auto flex flex-wrap items-center justify-center gap-2 rounded-card border border-card-border bg-card p-2 shadow-soft"
             aria-label={t.nav.ariaLabel}
           >
             {HOTSPOTS.map((spot) => {

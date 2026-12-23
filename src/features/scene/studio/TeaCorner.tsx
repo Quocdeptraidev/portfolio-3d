@@ -2,7 +2,7 @@ import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
 import type * as THREE from 'three';
 import { InteractiveMesh } from '@/features/scene/components';
-import { useSceneStore } from '@/features/scene/store/useSceneStore';
+import { isBackgroundSceneOccluded, useSceneStore } from '@/features/scene/store/useSceneStore';
 import { HOTSPOT_IDS } from '@/shared/constants';
 
 const FLOOR_Y = 0.17;
@@ -10,11 +10,13 @@ const STEAM_OFFSETS = [0, 2.1, 4.2];
 
 export function TeaCorner() {
   const isPaused = useSceneStore((state) => state.isPaused);
+  const isLowPerfMode = useSceneStore((state) => state.isLowPerfMode);
+  const activeHotspot = useSceneStore((state) => state.activeHotspot);
   const steamRefs = useRef<Array<THREE.Mesh | null>>([]);
   const elapsedRef = useRef(0);
 
   useFrame((_, rawDelta) => {
-    if (isPaused) return;
+    if (isPaused || isLowPerfMode || isBackgroundSceneOccluded(activeHotspot)) return;
     elapsedRef.current += Math.min(rawDelta, 0.1);
     const t = elapsedRef.current;
 

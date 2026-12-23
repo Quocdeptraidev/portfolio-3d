@@ -51,15 +51,25 @@ export function GardenPatch() {
   }, [isHovered, setHoveredProp]);
 
   useFrame((_, rawDelta) => {
+    const isWatering = wateringRemainingRef.current > 0;
+    const can = wateringCanRef.current;
+    const blooms = bloomGroupRef.current;
+
+    const canAtRest =
+      !can ||
+      (Math.abs(can.position.x - CAN_REST_POS[0]) < 0.002 &&
+        Math.abs(can.position.y - CAN_REST_POS[1]) < 0.002 &&
+        Math.abs(can.rotation.z) < 0.002);
+    const bloomsAtRest = !blooms || Math.abs(blooms.scale.y - 1) < 0.002;
+    if (!isWatering && !isHovered && canAtRest && bloomsAtRest) return;
+
     const delta = Math.min(rawDelta, 0.1);
     elapsedRef.current += delta;
 
-    const isWatering = wateringRemainingRef.current > 0;
     if (isWatering) {
       wateringRemainingRef.current = Math.max(0, wateringRemainingRef.current - delta);
     }
 
-    const can = wateringCanRef.current;
     if (can) {
       const targetPos = isWatering ? CAN_POUR_POS : CAN_REST_POS;
       const targetRotZ = isWatering ? -0.52 : 0;
@@ -81,7 +91,6 @@ export function GardenPatch() {
       droplets.position.y = -fallCycle * 0.28;
     }
 
-    const blooms = bloomGroupRef.current;
     if (blooms) {
       const pulse = isWatering ? Math.sin(elapsedRef.current * 10) * 0.04 : 0;
       const targetScale = getBloomTargetScale(isWatering, isHovered, pulse);

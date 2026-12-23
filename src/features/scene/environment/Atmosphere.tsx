@@ -1,7 +1,7 @@
 import { useFrame } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
-import { useSceneStore } from '@/features/scene/store/useSceneStore';
+import { isBackgroundSceneOccluded, useSceneStore } from '@/features/scene/store/useSceneStore';
 import { TIME_OF_DAY } from '@/shared/constants';
 
 interface ParticleSpec {
@@ -13,9 +13,10 @@ interface ParticleSpec {
   phase: number;
 }
 
-const PARTICLE_COUNT = 32;
+const PARTICLE_COUNT = 28;
 const DAY_PARTICLE_COLOR = new THREE.Color('#fff7df');
 const NIGHT_PARTICLE_COLOR = new THREE.Color('#ffd87a');
+const UPDATE_INTERVAL = 1 / 30;
 const dummy = new THREE.Object3D();
 
 function createParticles(): ParticleSpec[] {
@@ -46,11 +47,14 @@ const PARTICLES = createParticles();
 export function Atmosphere() {
   const timeOfDay = useSceneStore((state) => state.timeOfDay);
   const isPaused = useSceneStore((state) => state.isPaused);
+  const isLowPerfMode = useSceneStore((state) => state.isLowPerfMode);
+  const activeHotspot = useSceneStore((state) => state.activeHotspot);
 
   const meshRef = useRef<THREE.InstancedMesh>(null);
   const elapsedRef = useRef(0);
+  const accumulatorRef = useRef(0);
 
-  const geometry = useMemo(() => new THREE.SphereGeometry(0.055, 8, 8), []);
+  const geometry = useMemo(() => new THREE.SphereGeometry(0.055, 6, 6), []);
   const material = useMemo(
     () =>
       new THREE.MeshBasicMaterial({
@@ -71,7 +75,7 @@ export function Atmosphere() {
 
   useFrame((_, rawDelta) => {
     const mesh = meshRef.current;
-    if (!mesh) return;
+    if (!mesh || isLowPerfMode || isBackgroundSceneOccluded(activeHotspot)) return;
 
     const delta = Math.min(rawDelta, 0.1);
     const isDay = timeOfDay === TIME_OF_DAY.DAY;
@@ -81,9 +85,13 @@ export function Atmosphere() {
     material.color.lerp(isDay ? DAY_PARTICLE_COLOR : NIGHT_PARTICLE_COLOR, colorAlpha);
     material.opacity += ((isDay ? 0.35 : 0.88) - material.opacity) * colorAlpha;
 
-    if (!isPaused) {
-      elapsedRef.current += delta;
-    }
+    if (isPaused) return;
+
+    accumulatorRef.current += delta;
+    if (accumulatorRef.current < UPDATE_INTERVAL) return;
+
+    elapsedRef.current += accumulatorRef.current;
+    accumulatorRef.current = 0;
 
     const t = elapsedRef.current;
     const baseScale = isDay ? 0.8 : 1.15;
@@ -103,6 +111,8 @@ export function Atmosphere() {
 
     mesh.instanceMatrix.needsUpdate = true;
   });
+
+  if (isLowPerfMode) return null;
 
   return <instancedMesh ref={meshRef} args={[geometry, material, PARTICLE_COUNT]} />;
 }

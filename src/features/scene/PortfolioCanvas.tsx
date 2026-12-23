@@ -1,3 +1,4 @@
+import { PerformanceMonitor } from '@react-three/drei';
 import { Canvas, useThree } from '@react-three/fiber';
 import { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import * as THREE from 'three';
@@ -12,7 +13,7 @@ import { useSceneStore } from '@/features/scene/store/useSceneStore';
 import { DalatStudio } from '@/features/scene/studio';
 import { getTranslations, type Locale } from '@/i18n';
 import { DEFAULT_CAMERA_PRESET } from '@/shared/constants/scene';
-import { isWebGLSupported } from './utils/webgl';
+import { detectWebGLProfile, WEBGL_PROFILES } from './utils/webgl';
 
 interface PortfolioCanvasProps {
   locale: Locale;
@@ -20,6 +21,10 @@ interface PortfolioCanvasProps {
 
 interface WebGLContextMonitorProps {
   onContextLost: () => void;
+}
+
+interface ShadowQualitySyncProps {
+  isLowPerfMode: boolean;
 }
 
 /**
@@ -45,19 +50,44 @@ function WebGLContextMonitor({ onContextLost }: WebGLContextMonitorProps) {
   return null;
 }
 
+/**
+ * Đồng bộ bật/tắt shadow map trực tiếp trên WebGLRenderer mà không cần remount `<Canvas>`.
+ */
+function ShadowQualitySync({ isLowPerfMode }: ShadowQualitySyncProps) {
+  const gl = useThree((state) => state.gl);
+
+  useEffect(() => {
+    gl.shadowMap.enabled = !isLowPerfMode;
+    gl.shadowMap.needsUpdate = true;
+  }, [gl, isLowPerfMode]);
+
+  return null;
+}
+
 export function PortfolioCanvas({ locale }: PortfolioCanvasProps) {
   const selectHotspot = useSceneStore((state) => state.selectHotspot);
-  const webglAvailable = useMemo(() => isWebGLSupported(), []);
+  const isLowPerfMode = useSceneStore((state) => state.isLowPerfMode);
+  const setLowPerfMode = useSceneStore((state) => state.setLowPerfMode);
+
+  const webglProfile = useMemo(() => detectWebGLProfile(), []);
   const [hasContextLost, setHasContextLost] = useState(false);
+  const [adaptiveDpr, setAdaptiveDpr] = useState<number>(() =>
+    webglProfile === WEBGL_PROFILES.LOW ? 0.85 : 1.5,
+  );
   const t = getTranslations(locale);
 
   const handleContextLost = useCallback(() => {
     setHasContextLost(true);
   }, []);
 
+  const handlePerformanceDecline = useCallback(() => {
+    setAdaptiveDpr(1);
+    setLowPerfMode(true);
+  }, [setLowPerfMode]);
+
   const fallback = <SceneFallbackBackdrop locale={locale} />;
 
-  if (!webglAvailable || hasContextLost) {
+  if (webglProfile === WEBGL_PROFILES.UNSUPPORTED || hasContextLost) {
     return (
       <div className="absolute inset-0 z-0" role="region" aria-label={t.scene.ariaLabel}>
         {fallback}
@@ -69,8 +99,8 @@ export function PortfolioCanvas({ locale }: PortfolioCanvasProps) {
     <div className="absolute inset-0 z-0" role="region" aria-label={t.scene.ariaLabel}>
       <WebGLErrorBoundary fallback={fallback}>
         <Canvas
-          shadows
-          dpr={[1, 2]}
+          shadows={!isLowPerfMode}
+          dpr={[1, adaptiveDpr]}
           camera={{
             position: DEFAULT_CAMERA_PRESET.position,
             fov: 35,
@@ -78,13 +108,21 @@ export function PortfolioCanvas({ locale }: PortfolioCanvasProps) {
             far: 120,
           }}
           gl={{
-            antialias: true,
+            antialias: !isLowPerfMode,
+            powerPreference: 'high-performance',
             toneMapping: THREE.ACESFilmicToneMapping,
             toneMappingExposure: 1.05,
           }}
           onPointerMissed={() => selectHotspot(null)}
         >
+          <PerformanceMonitor
+            ms={400}
+            iterations={8}
+            bounds={(refreshRate) => (refreshRate > 90 ? [45, 85] : [35, 55])}
+            onDecline={handlePerformanceDecline}
+          />
           <WebGLContextMonitor onContextLost={handleContextLost} />
+          <ShadowQualitySync isLowPerfMode={isLowPerfMode} />
           <Suspense fallback={null}>
             <LightingAndSky />
             <CameraRig />

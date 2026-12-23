@@ -21,9 +21,11 @@ const NIGHT_HEMI_GROUND = new THREE.Color('#1c2620');
 
 const DAY_SUN_POS = new THREE.Vector3(12, 16, 10);
 const NIGHT_MOON_POS = new THREE.Vector3(-10, 14, -8);
+const CONVERGE_EPSILON = 0.002;
 
 export function LightingAndSky() {
   const timeOfDay = useSceneStore((state) => state.timeOfDay);
+  const isLowPerfMode = useSceneStore((state) => state.isLowPerfMode);
   const { scene } = useThree();
 
   const bgColorRef = useRef(new THREE.Color(DAY_BG));
@@ -32,6 +34,11 @@ export function LightingAndSky() {
   const hemiRef = useRef<THREE.HemisphereLight>(null);
   const dirLightRef = useRef<THREE.DirectionalLight>(null);
   const warmLampRef = useRef<THREE.PointLight>(null);
+  const isSettledRef = useRef(false);
+
+  useEffect(() => {
+    isSettledRef.current = false;
+  }, [timeOfDay]);
 
   useEffect(() => {
     const bg = bgColorRef.current;
@@ -48,10 +55,15 @@ export function LightingAndSky() {
   }, [scene]);
 
   useFrame((_, rawDelta) => {
+    if (isSettledRef.current) return;
+
     const delta = Math.min(rawDelta, 0.1);
     const isDay = timeOfDay === TIME_OF_DAY.DAY;
     const speed = 3.2;
     const lerpFactor = 1 - Math.exp(-speed * delta);
+
+    const targetDirIntensity = isDay ? 1.75 : 0.55;
+    const targetLampIntensity = isDay ? 0.15 : 2.8;
 
     // Chuyển mượt màu nền và sương mù Đà Lạt
     const targetBg = isDay ? DAY_BG : NIGHT_BG;
@@ -85,11 +97,11 @@ export function LightingAndSky() {
       hemiRef.current.groundColor.lerp(isDay ? DAY_HEMI_GROUND : NIGHT_HEMI_GROUND, lerpFactor);
     }
 
-    // Mặt trời ban ngày ↔ Ánh trăng ban đêm (có đổ bóng mềm)
+    // Mặt trời ban ngày ↔ Ánh trăng ban đêm (tối ưu shadow-mapSize 1024x1024 nhẹ GPU hơn 75%)
     if (dirLightRef.current) {
       dirLightRef.current.intensity = damp(
         dirLightRef.current.intensity,
-        isDay ? 1.75 : 0.55,
+        targetDirIntensity,
         speed,
         delta,
       );
@@ -101,10 +113,20 @@ export function LightingAndSky() {
     if (warmLampRef.current) {
       warmLampRef.current.intensity = damp(
         warmLampRef.current.intensity,
-        isDay ? 0.15 : 2.8,
+        targetLampIntensity,
         speed,
         delta,
       );
+    }
+
+    const dirDone =
+      !dirLightRef.current ||
+      Math.abs(dirLightRef.current.intensity - targetDirIntensity) < CONVERGE_EPSILON;
+    const lampDone =
+      !warmLampRef.current ||
+      Math.abs(warmLampRef.current.intensity - targetLampIntensity) < CONVERGE_EPSILON;
+    if (dirDone && lampDone) {
+      isSettledRef.current = true;
     }
   });
 
@@ -117,8 +139,8 @@ export function LightingAndSky() {
         position={[12, 16, 10]}
         intensity={1.75}
         color="#fff1d6"
-        castShadow
-        shadow-mapSize={[2048, 2048]}
+        castShadow={!isLowPerfMode}
+        shadow-mapSize={[1024, 1024]}
         shadow-bias={-0.0004}
         shadow-normalBias={0.03}
         shadow-camera-near={1}

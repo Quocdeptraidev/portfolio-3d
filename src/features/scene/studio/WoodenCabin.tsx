@@ -36,8 +36,9 @@ export function WoodenCabin() {
   }, [lanternMaterial, rugTexture, trimWoodTexture, wallWoodTexture]);
 
   useFrame((_, rawDelta) => {
-    const delta = Math.min(rawDelta, 0.1);
     const targetEmissive = timeOfDay === TIME_OF_DAY.DAY ? 0.25 : 2.1;
+    if (Math.abs(lanternMaterial.emissiveIntensity - targetEmissive) < 0.002) return;
+    const delta = Math.min(rawDelta, 0.1);
     lanternMaterial.emissiveIntensity = damp(
       lanternMaterial.emissiveIntensity,
       targetEmissive,

@@ -1,7 +1,7 @@
 import { useFrame } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
-import { useSceneStore } from '@/features/scene/store/useSceneStore';
+import { isBackgroundSceneOccluded, useSceneStore } from '@/features/scene/store/useSceneStore';
 
 interface TreeSpec {
   x: number;
@@ -50,15 +50,19 @@ const PINE_TREES: TreeSpec[] = [
 ];
 
 const dummy = new THREE.Object3D();
+const WIND_UPDATE_INTERVAL = 1 / 30;
 
 export function PineTrees() {
   const isPaused = useSceneStore((state) => state.isPaused);
+  const isLowPerfMode = useSceneStore((state) => state.isLowPerfMode);
+  const activeHotspot = useSceneStore((state) => state.activeHotspot);
 
   const trunkRef = useRef<THREE.InstancedMesh>(null);
   const tier1Ref = useRef<THREE.InstancedMesh>(null);
   const tier2Ref = useRef<THREE.InstancedMesh>(null);
   const tier3Ref = useRef<THREE.InstancedMesh>(null);
   const windTimeRef = useRef(0);
+  const frameAccumulatorRef = useRef(0);
 
   const geometries = useMemo(() => {
     return {
@@ -127,15 +131,22 @@ export function PineTrees() {
     t3.instanceMatrix.needsUpdate = true;
   }, []);
 
-  // Hiệu ứng gió Đà Lạt nhẹ làm tán thông đung đưa dịu dàng
+  // Hiệu ứng gió Đà Lạt (giới hạn ~30Hz và tự dừng khi máy yếu hoặc đang mở bảng toàn màn hình)
   useFrame((_, rawDelta) => {
-    if (isPaused) return;
+    if (isPaused || isLowPerfMode || isBackgroundSceneOccluded(activeHotspot)) return;
+
+    const delta = Math.min(rawDelta, 0.1);
+    frameAccumulatorRef.current += delta;
+    if (frameAccumulatorRef.current < WIND_UPDATE_INTERVAL) return;
+
+    windTimeRef.current += frameAccumulatorRef.current;
+    frameAccumulatorRef.current = 0;
+
     const t1 = tier1Ref.current;
     const t2 = tier2Ref.current;
     const t3 = tier3Ref.current;
     if (!t1 || !t2 || !t3) return;
 
-    windTimeRef.current += Math.min(rawDelta, 0.1);
     const time = windTimeRef.current;
 
     for (let i = 0; i < PINE_TREES.length; i++) {
@@ -171,30 +182,10 @@ export function PineTrees() {
 
   return (
     <group name="pine-trees">
-      <instancedMesh
-        ref={trunkRef}
-        args={[geometries.trunk, materials.trunk, count]}
-        castShadow
-        receiveShadow
-      />
-      <instancedMesh
-        ref={tier1Ref}
-        args={[geometries.tier1, materials.tier1, count]}
-        castShadow
-        receiveShadow
-      />
-      <instancedMesh
-        ref={tier2Ref}
-        args={[geometries.tier2, materials.tier2, count]}
-        castShadow
-        receiveShadow
-      />
-      <instancedMesh
-        ref={tier3Ref}
-        args={[geometries.tier3, materials.tier3, count]}
-        castShadow
-        receiveShadow
-      />
+      <instancedMesh ref={trunkRef} args={[geometries.trunk, materials.trunk, count]} castShadow />
+      <instancedMesh ref={tier1Ref} args={[geometries.tier1, materials.tier1, count]} castShadow />
+      <instancedMesh ref={tier2Ref} args={[geometries.tier2, materials.tier2, count]} />
+      <instancedMesh ref={tier3Ref} args={[geometries.tier3, materials.tier3, count]} />
     </group>
   );
 }

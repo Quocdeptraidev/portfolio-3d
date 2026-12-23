@@ -2,19 +2,20 @@ import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
 import type * as THREE from 'three';
 import { InteractiveMesh } from '@/features/scene/components';
-import { useSceneStore } from '@/features/scene/store/useSceneStore';
+import { isBackgroundSceneOccluded, useSceneStore } from '@/features/scene/store/useSceneStore';
 import { HOTSPOT_IDS } from '@/shared/constants';
 
 const FLOOR_Y = 0.17;
 
 export function AvatarCharacter() {
   const isPaused = useSceneStore((state) => state.isPaused);
+  const activeHotspot = useSceneStore((state) => state.activeHotspot);
   const bodyRef = useRef<THREE.Group>(null);
   const headRef = useRef<THREE.Group>(null);
   const elapsedRef = useRef(0);
 
   useFrame((_, rawDelta) => {
-    if (isPaused) return;
+    if (isPaused || isBackgroundSceneOccluded(activeHotspot)) return;
     elapsedRef.current += Math.min(rawDelta, 0.1);
     const t = elapsedRef.current;
 

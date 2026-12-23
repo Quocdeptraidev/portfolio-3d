@@ -3,15 +3,27 @@ import { CAMERA_COMMANDS, type CameraCommandType } from '@/shared/config/control
 import { HOTSPOT_IDS, STORAGE_KEYS, TIME_OF_DAY } from '@/shared/constants';
 import type { HotspotId, ScenePropId, TimeOfDay } from '@/shared/types/common';
 import { readStorageItem, writeStorageItem } from '@/shared/utils/storage';
+import { detectWebGLProfile, WEBGL_PROFILES } from '../utils/webgl';
 
 export interface CameraCommand {
   type: CameraCommandType;
   seq: number;
 }
 
+const FULLSCREEN_PANEL_HOTSPOTS = new Set<HotspotId>([HOTSPOT_IDS.PROJECTS, HOTSPOT_IDS.SKILLS]);
+
+/**
+ * Trả về true khi bảng thông tin toàn màn hình đang che cảnh 3D (có thể tạm nghỉ animation nền).
+ */
+export function isBackgroundSceneOccluded(activeHotspot: HotspotId | null): boolean {
+  if (!activeHotspot) return false;
+  return FULLSCREEN_PANEL_HOTSPOTS.has(activeHotspot);
+}
+
 export interface SceneStoreState {
   timeOfDay: TimeOfDay;
   isPaused: boolean;
+  isLowPerfMode: boolean;
   activeHotspot: HotspotId | null;
   hoveredProp: ScenePropId | null;
   cameraCommand: CameraCommand | null;
@@ -19,6 +31,7 @@ export interface SceneStoreState {
   toggleTimeOfDay: () => void;
   setTimeOfDay: (mode: TimeOfDay) => void;
   togglePause: () => void;
+  setLowPerfMode: (enabled: boolean) => void;
   selectHotspot: (id: HotspotId | null) => void;
   clearHotspot: () => void;
   setHoveredProp: (prop: ScenePropId | null) => void;
@@ -34,6 +47,7 @@ function resolveInitialTimeOfDay(): TimeOfDay {
 export const useSceneStore = create<SceneStoreState>((set) => ({
   timeOfDay: resolveInitialTimeOfDay(),
   isPaused: false,
+  isLowPerfMode: detectWebGLProfile() === WEBGL_PROFILES.LOW,
   activeHotspot: HOTSPOT_IDS.ABOUT,
   hoveredProp: null,
   cameraCommand: null,
@@ -51,6 +65,8 @@ export const useSceneStore = create<SceneStoreState>((set) => ({
   },
 
   togglePause: () => set((state) => ({ isPaused: !state.isPaused })),
+
+  setLowPerfMode: (enabled) => set({ isLowPerfMode: enabled }),
 
   selectHotspot: (id) =>
     set((state) => ({
