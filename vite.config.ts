@@ -13,10 +13,18 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        manualChunks: {
-          'react-vendor': ['react', 'react-dom', 'zustand'],
-          'three-core': ['three'],
-          'r3f-vendor': ['@react-three/fiber', '@react-three/drei'],
+        manualChunks(id) {
+          if (id.includes('node_modules/three/')) return 'three-core';
+          if (id.includes('node_modules/@react-three/')) return 'r3f-vendor';
+          if (
+            id.includes('node_modules/react/') ||
+            id.includes('node_modules/react-dom/') ||
+            id.includes('node_modules/scheduler/') ||
+            id.includes('node_modules/zustand/')
+          ) {
+            return 'react-vendor';
+          }
+          return undefined;
         },
       },
     },

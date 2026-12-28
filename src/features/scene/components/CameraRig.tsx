@@ -49,7 +49,7 @@ function applyPresetWithResponsiveScale(
 
 export function CameraRig() {
   const controlsRef = useRef<ComponentRef<typeof OrbitControls>>(null);
-  const { camera, size } = useThree();
+  const { camera, size, invalidate } = useThree();
 
   const activeHotspot = useSceneStore((state) => state.activeHotspot);
   const cameraCommand = useSceneStore((state) => state.cameraCommand);
@@ -128,7 +128,10 @@ export function CameraRig() {
     const targetDone = controls.target.distanceTo(desiredTargetRef.current) < 0.02;
     if (posDone && targetDone) {
       isTransitioningRef.current = false;
+      return;
     }
+
+    invalidate();
   });
 
   const activeMinDistance = isCloseupFocus

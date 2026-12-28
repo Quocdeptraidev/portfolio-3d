@@ -26,23 +26,30 @@ const CONVERGE_EPSILON = 0.002;
 export function LightingAndSky() {
   const timeOfDay = useSceneStore((state) => state.timeOfDay);
   const isLowPerfMode = useSceneStore((state) => state.isLowPerfMode);
-  const { scene } = useThree();
+  const { scene, invalidate } = useThree();
 
-  const bgColorRef = useRef(new THREE.Color(DAY_BG));
+  const initialIsDayRef = useRef(timeOfDay === TIME_OF_DAY.DAY);
+  const initialIsDay = initialIsDayRef.current;
+  const bgColorRef = useRef(new THREE.Color(initialIsDay ? DAY_BG : NIGHT_BG));
   const fogRef = useRef<THREE.Fog | null>(null);
   const ambientRef = useRef<THREE.AmbientLight>(null);
   const hemiRef = useRef<THREE.HemisphereLight>(null);
   const dirLightRef = useRef<THREE.DirectionalLight>(null);
   const warmLampRef = useRef<THREE.PointLight>(null);
-  const isSettledRef = useRef(false);
+  const prevTimeOfDayRef = useRef(timeOfDay);
+  const isSettledRef = useRef(true);
 
   useEffect(() => {
+    if (prevTimeOfDayRef.current === timeOfDay) return;
+    prevTimeOfDayRef.current = timeOfDay;
     isSettledRef.current = false;
-  }, [timeOfDay]);
+    invalidate();
+  }, [invalidate, timeOfDay]);
 
   useEffect(() => {
     const bg = bgColorRef.current;
-    const fog = new THREE.Fog(bg.getHex(), 18, 46);
+    const isMountDay = initialIsDayRef.current;
+    const fog = new THREE.Fog(bg.getHex(), isMountDay ? 20 : 15, isMountDay ? 48 : 38);
     fogRef.current = fog;
     scene.background = bg;
     scene.fog = fog;
@@ -127,18 +134,32 @@ export function LightingAndSky() {
       Math.abs(warmLampRef.current.intensity - targetLampIntensity) < CONVERGE_EPSILON;
     if (dirDone && lampDone) {
       isSettledRef.current = true;
+      return;
     }
+
+    invalidate();
   });
 
   return (
     <>
-      <ambientLight ref={ambientRef} intensity={0.55} color="#fff8eb" />
-      <hemisphereLight ref={hemiRef} args={['#eef5e6', '#8d9b77', 0.65]} />
+      <ambientLight
+        ref={ambientRef}
+        intensity={initialIsDay ? 0.55 : 0.22}
+        color={initialIsDay ? '#fff8eb' : '#6e89a8'}
+      />
+      <hemisphereLight
+        ref={hemiRef}
+        args={[
+          initialIsDay ? '#eef5e6' : '#3b5578',
+          initialIsDay ? '#8d9b77' : '#1c2620',
+          initialIsDay ? 0.65 : 0.35,
+        ]}
+      />
       <directionalLight
         ref={dirLightRef}
-        position={[12, 16, 10]}
-        intensity={1.75}
-        color="#fff1d6"
+        position={initialIsDay ? [12, 16, 10] : [-10, 14, -8]}
+        intensity={initialIsDay ? 1.75 : 0.55}
+        color={initialIsDay ? '#fff1d6' : '#9ec2ff'}
         castShadow={!isLowPerfMode}
         shadow-mapSize={[1024, 1024]}
         shadow-bias={-0.0004}
@@ -153,7 +174,7 @@ export function LightingAndSky() {
       <pointLight
         ref={warmLampRef}
         position={[0, 3.2, 0]}
-        intensity={0.15}
+        intensity={initialIsDay ? 0.15 : 2.8}
         color="#ffca7a"
         distance={14}
         decay={1.6}

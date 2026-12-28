@@ -23,6 +23,8 @@ export function HudOverlay({ locale, onToggleLocale }: HudOverlayProps) {
 
   const t = getTranslations(locale);
   const isDay = timeOfDay === TIME_OF_DAY.DAY;
+  const timeLabel = isDay ? t.time.day : t.time.night;
+  const localeCode = locale.toUpperCase();
 
   return (
     <div className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-between gap-3 p-4 sm:px-8 sm:py-6">
@@ -39,20 +41,20 @@ export function HudOverlay({ locale, onToggleLocale }: HudOverlayProps) {
             type="button"
             className="inline-flex items-center rounded-card border border-card-border bg-card px-3.5 py-2.5 text-xs font-semibold text-ink shadow-soft"
             onClick={onToggleLocale}
-            aria-label={t.time.switchLanguage}
+            aria-label={`${localeCode} — ${t.time.switchLanguage}`}
             title={t.time.switchLanguage}
           >
-            {locale.toUpperCase()}
+            {localeCode}
           </button>
 
           <button
             type="button"
             className="inline-flex items-center gap-2 rounded-card border border-card-border bg-card px-4 py-2.5 text-xs font-medium text-ink shadow-soft"
             onClick={toggleTimeOfDay}
-            aria-label={t.time.toggleLabel}
+            aria-label={`${timeLabel} — ${t.time.toggleLabel}`}
           >
             {isDay ? <Sun className="h-4 w-4 text-sun" /> : <Moon className="h-4 w-4 text-sun" />}
-            <span>{isDay ? t.time.day : t.time.night}</span>
+            <span>{timeLabel}</span>
           </button>
         </div>
       </header>

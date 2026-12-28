@@ -1,14 +1,32 @@
+@font-face {
+  font-family: 'Be Vietnam Pro Fallback';
+  src: local('Arial'), local('Segoe UI'), local('Helvetica Neue');
+  size-adjust: 102%;
+  ascent-override: 98%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Nunito Fallback';
+  src: local('Arial'), local('Segoe UI'), local('Helvetica Neue');
+  size-adjust: 101%;
+  ascent-override: 100%;
+  descent-override: 32%;
+  line-gap-override: 0%;
+}
+
 :root {
   /* Typography */
-  --font-display: 'Nunito', sans-serif;
-  --font-body: 'Be Vietnam Pro', sans-serif;
+  --font-display: 'Nunito', 'Nunito Fallback', sans-serif;
+  --font-body: 'Be Vietnam Pro', 'Be Vietnam Pro Fallback', sans-serif;
 
   /* Day Theme — Cozy Đà Lạt */
   --bg-canvas: #d9dfd0;
   --surface-card: #fbf6e9ed;
   --surface-card-border: #fff9ed;
   --surface-pill: #f4ecda;
-  --surface-pill-active: #657b56;
+  --surface-pill-active: #4f6642;
 
   --text-primary: #3f4b37;
   --text-secondary: #5c6852;
@@ -16,7 +34,7 @@
 
   --accent-pine: #4f6642;
   --accent-sun: #9c6d27;
-  --accent-terracotta: #a95a33;
+  --accent-terracotta: #9a4c28;
 
   --shadow-soft: 0 6px 24px rgba(83, 96, 70, 0.08);
   --radius-card: 18px;

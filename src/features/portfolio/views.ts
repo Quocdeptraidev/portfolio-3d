@@ -2,6 +2,7 @@ import { type ComponentType, lazy } from 'react';
 import type { Locale } from '@/i18n';
 import { HOTSPOT_IDS } from '@/shared/constants';
 import type { HotspotId } from '@/shared/types/common';
+import { AboutView } from './components/AboutView';
 
 export interface SidePanelViewProps {
   locale: Locale;
@@ -12,9 +13,6 @@ export interface StandaloneViewProps {
   onClose: () => void;
 }
 
-const AboutView = lazy(() =>
-  import('./components/AboutView').then((mod) => ({ default: mod.AboutView })),
-);
 const ContactView = lazy(() =>
   import('./components/ContactView').then((mod) => ({ default: mod.ContactView })),
 );

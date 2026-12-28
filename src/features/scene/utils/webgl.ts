@@ -9,6 +9,8 @@ export type WebGLProfile = (typeof WEBGL_PROFILES)[keyof typeof WEBGL_PROFILES];
 const SOFTWARE_RENDERER_PATTERN =
   /swiftshader|llvmpipe|softpipe|software|microsoft basic render|mesa offscreen/i;
 
+let cachedProfile: WebGLProfile | null = null;
+
 function releaseContext(context: WebGLRenderingContext | WebGL2RenderingContext): void {
   context.getExtension('WEBGL_lose_context')?.loseContext();
 }
@@ -21,12 +23,14 @@ function isSoftwareRenderer(context: WebGLRenderingContext | WebGL2RenderingCont
 }
 
 /**
- * Phát hiện khả năng WebGL thực tế của thiết bị:
+ * Phát hiện khả năng WebGL thực tế của thiết bị (có cache kết quả để tránh tạo nhiều context):
  * - `unsupported`: không hỗ trợ WebGL
  * - `low`: chạy giả lập CPU (SwiftShader / Software renderer) hoặc bị cảnh báo hiệu năng
  * - `standard`: GPU phần cứng bình thường
  */
 export function detectWebGLProfile(): WebGLProfile {
+  if (cachedProfile !== null) return cachedProfile;
+
   if (typeof window === 'undefined' || typeof document === 'undefined') {
     return WEBGL_PROFILES.UNSUPPORTED;
   }
@@ -40,16 +44,22 @@ export function detectWebGLProfile(): WebGLProfile {
     if (hardwareContext) {
       const software = isSoftwareRenderer(hardwareContext);
       releaseContext(hardwareContext);
-      return software ? WEBGL_PROFILES.LOW : WEBGL_PROFILES.STANDARD;
+      cachedProfile = software ? WEBGL_PROFILES.LOW : WEBGL_PROFILES.STANDARD;
+      return cachedProfile;
     }
 
     const fallbackContext = canvas.getContext('webgl2') ?? canvas.getContext('webgl');
-    if (!fallbackContext) return WEBGL_PROFILES.UNSUPPORTED;
+    if (!fallbackContext) {
+      cachedProfile = WEBGL_PROFILES.UNSUPPORTED;
+      return cachedProfile;
+    }
 
     releaseContext(fallbackContext);
-    return WEBGL_PROFILES.LOW;
+    cachedProfile = WEBGL_PROFILES.LOW;
+    return cachedProfile;
   } catch {
-    return WEBGL_PROFILES.UNSUPPORTED;
+    cachedProfile = WEBGL_PROFILES.UNSUPPORTED;
+    return cachedProfile;
   }
 }
 
